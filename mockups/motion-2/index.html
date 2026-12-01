@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bluestem Software · Motion mockup 2: Big Word</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Bluestem Software builds websites and iPhone apps in Park River, North Dakota: Orbit Arena, Rust Strength, Shelfsmith, Brundin Builders and gfyr.org. Mockup 2: a giant word behind each product, swapping with colour and flying pieces.">
+<meta name="theme-color" content="#d4f25a">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+/* Motion mockup 2, "Big Word".
+   Taken from the reel's burger, soda can and Deadpool sites: a giant word fills the card, the product floats
+   in front of it, and next/previous swaps word, product, colour and the flying pieces together. */
+:root{--lime:#d4f25a;--ink:#141414;--c:#ff4f9a;--wc:#ffc2de;--fg:#fff;--pad:clamp(16px,2.4vw,34px)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--lime);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.skip{position:absolute;left:12px;top:-80px;z-index:99;background:#fff;padding:10px 14px;border-radius:8px}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.big{font-family:"Anton",Impact,sans-serif;text-transform:uppercase;font-weight:400;letter-spacing:.005em;line-height:.86}
+
+/* hero card */
+.frame{padding:14px}
+.hero{position:relative;height:calc(100vh - 28px);height:calc(100svh - 28px);min-height:560px;border-radius:30px;overflow:hidden;
+  background:var(--c);color:var(--fg);transition:background-color .9s cubic-bezier(.6,0,.2,1),color .6s;isolation:isolate}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(60% 60% at 50% 55%,rgba(255,255,255,.18),transparent 70%)}
+.nav{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:15px}
+.brand img{width:30px;height:30px;border-radius:8px;background:#fff;padding:3px}
+.links{display:flex;gap:28px;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.links a{text-decoration:none;position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.links a:hover::after{transform:scaleX(1)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:var(--fg);color:var(--c);font-weight:800;text-decoration:none;font-size:14px;transition:transform .15s,color .9s,background-color .6s}
+.pill:hover{transform:translateY(-2px)}
+.pill:active{transform:translateY(1px) scale(.98)}
+@media (max-width:820px){.links{display:none}}
+.intro{position:absolute;left:var(--pad);top:92px;z-index:20;margin:0;max-width:30ch;font-size:15px;font-weight:600;line-height:1.35;opacity:.92}
+
+.words{position:absolute;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none}
+.word{grid-area:1/1;display:flex;color:var(--wc);font-size:clamp(120px,25vw,430px);white-space:nowrap;transition:color .9s;overflow:hidden;padding:.04em 0}
+.word span{display:block;transform:translateY(125%);transition:transform .8s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--i) * 45ms)}
+.word.is-on span{transform:none;transition-delay:calc(var(--i) * 45ms + .25s)}
+.word.is-out span{transform:translateY(-125%)}
+
+.prods{position:absolute;inset:0;z-index:5;pointer-events:none}
+.prod{position:absolute;left:50%;top:52%;transform:translate(-50%,-180%) rotate(-14deg);opacity:0;
+  transition:transform 1.05s cubic-bezier(.2,1.25,.3,1),opacity .4s}
+.prod.is-on{transform:translate(-50%,-50%) rotate(0);opacity:1;transition-delay:.18s}
+.prod.is-out{transform:translate(-50%,90%) rotate(16deg);opacity:0;transition:transform .8s cubic-bezier(.7,0,.6,.4),opacity .6s .2s}
+.bob{animation:bob 4.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(1.2deg)}}
+.ph{width:clamp(150px,min(17vw,30vh),270px);border-radius:clamp(22px,2.6vw,40px);background:#0b0b0c;padding:clamp(6px,.7vw,10px);box-shadow:0 50px 70px -30px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.1)}
+.ph img{border-radius:clamp(16px,2vw,31px);width:100%;aspect-ratio:520/1130;object-fit:cover;object-position:top}
+.ph--site img{aspect-ratio:390/844}
+.bw{width:min(48vw,700px,78vh);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 50px 80px -30px rgba(0,0,0,.6)}
+.bw__bar{height:28px;background:#efefef;display:flex;align-items:center;gap:6px;padding:0 12px}
+.bw__bar i{width:8px;height:8px;border-radius:50%;background:#cfcfcf}
+.bw__bar b{margin-left:8px;font:600 11px/1 system-ui;color:#777;background:#fff;padding:4px 10px;border-radius:5px}
+.bw img{width:100%;aspect-ratio:1440/900;object-fit:cover}
+
+/* flying pieces */
+.bits{position:absolute;inset:0;z-index:4;pointer-events:none}
+.bits--front{z-index:6}
+.bit{position:absolute;left:50%;top:52%;opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0);
+  transition:transform 1.1s cubic-bezier(.2,1.3,.35,1),opacity .4s;transition-delay:calc(.25s + var(--d,0s))}
+.bit.is-on{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(var(--s,1)) rotate(var(--r,0deg))}
+.bit.is-out{opacity:0;transform:translate(calc(-50% + var(--x) * 2.4),calc(-50% + var(--y) * 2.4)) scale(.6) rotate(calc(var(--r,0deg) * 3));transition:transform .8s cubic-bezier(.5,0,.8,.4),opacity .5s;transition-delay:0s}
+.bit > *{animation:drift 5s ease-in-out infinite;animation-delay:calc(var(--d,0s) * -4)}
+@keyframes drift{50%{transform:translate(6px,-12px) rotate(8deg)}}
+.b-icon{width:clamp(54px,6vw,92px);border-radius:24%;box-shadow:0 20px 30px -12px rgba(0,0,0,.45)}
+.b-ring{width:clamp(60px,7vw,110px);aspect-ratio:1;border-radius:50%;border:clamp(6px,.8vw,11px) solid var(--k,#5ff2ff);box-shadow:0 0 24px var(--k,#5ff2ff)}
+.b-ball{width:clamp(26px,3vw,46px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff,var(--k,#ffe14d) 34%,rgba(0,0,0,.4) 100%);box-shadow:0 14px 20px -8px rgba(0,0,0,.45)}
+.b-plate{width:clamp(70px,8vw,128px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e8562a 0 12%,#1a1a1a 13% 20%,#2b2b2b 21% 64%,#141414 65% 100%);box-shadow:0 20px 30px -12px rgba(0,0,0,.55),inset 0 0 0 4px #3a3a3a}
+.b-chip{display:inline-block;padding:10px 16px;border-radius:14px;background:#fff;color:#141414;font-weight:800;font-size:clamp(13px,1.2vw,17px);white-space:nowrap;box-shadow:0 16px 26px -12px rgba(0,0,0,.4)}
+.b-chip small{display:block;font-weight:600;font-size:.72em;opacity:.6}
+.b-receipt{width:clamp(70px,7vw,110px);height:clamp(110px,11vw,170px);background:#fff;border-radius:4px;box-shadow:0 18px 26px -12px rgba(0,0,0,.35);
+  background-image:repeating-linear-gradient(180deg,transparent 0 12px,#d9d9d9 12px 14px);background-size:70% 100%;background-position:center 18px;background-repeat:no-repeat;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,radial-gradient(circle at 6px 100%,transparent 5px,#000 5.5px) bottom/12px 8px repeat-x}
+.b-leaf{width:clamp(46px,5vw,78px);aspect-ratio:1;background:#4f9b45;border-radius:0 70% 0 70%;box-shadow:inset -8px -8px 0 rgba(0,0,0,.12)}
+.b-roof{width:clamp(60px,6vw,100px);aspect-ratio:1.3;background:#e9eef6;clip-path:polygon(50% 0,100% 45%,86% 45%,86% 100%,14% 100%,14% 45%,0 45%);filter:drop-shadow(0 14px 14px rgba(0,0,0,.3))}
+.b-slash{width:clamp(70px,7vw,120px);height:clamp(14px,1.4vw,22px);background:#c8102e;transform:skewX(-30deg);box-shadow:0 0 0 0 transparent}
+.b-star{width:clamp(34px,3.6vw,60px);aspect-ratio:1;background:#fff;clip-path:polygon(50% 0,61% 36%,98% 36%,68% 58%,79% 92%,50% 71%,21% 92%,32% 58%,2% 36%,39% 36%)}
+
+/* slide info and controls */
+.info{position:absolute;left:var(--pad);bottom:clamp(22px,4.5vh,42px);z-index:20;max-width:min(34ch,30vw)}
+.slide-info{display:none}
+.slide-info.is-on{display:block;animation:rise .7s cubic-bezier(.2,1,.3,1) both .3s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.slide-info .tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+.slide-info h2{margin:6px 0 6px;font-size:clamp(24px,2.4vw,34px);line-height:1.02;font-weight:800}
+.slide-info p{margin:0;font-size:15px;line-height:1.45;opacity:.9}
+.go{position:absolute;left:50%;bottom:clamp(22px,4.5vh,42px);transform:translateX(-50%);z-index:20}
+.go a{display:none;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;text-decoration:none;font-size:15px;white-space:nowrap;
+  box-shadow:0 14px 30px -12px rgba(0,0,0,.6);transition:transform .15s}
+.go a.is-on{display:inline-flex}
+.go .short{display:none}
+.go a:hover{transform:translateY(-2px)}
+.go a:active{transform:translateY(1px) scale(.98)}
+.ctrl{position:absolute;right:var(--pad);bottom:clamp(22px,4.5vh,42px);z-index:20;display:flex;align-items:center;gap:14px}
+.count{font-weight:800;font-size:14px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.count em{font-style:normal;opacity:.6}
+.dots{display:flex;gap:5px}
+.dots i{width:22px;height:3px;border-radius:2px;background:currentColor;opacity:.3;overflow:hidden;position:relative}
+.dots i.is-on{opacity:1;background:rgba(255,255,255,.35)}
+.dots i.is-on::after{content:"";position:absolute;inset:0;background:currentColor;transform-origin:left;animation:fill var(--dur,6s) linear forwards}
+.hero.is-paused .dots i.is-on::after{animation-play-state:paused}
+@keyframes fill{from{transform:scaleX(0)}}
+.round{width:52px;height:52px;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;transition:transform .15s,background-color .2s}
+.round:hover{transform:translateY(-2px);background:rgba(255,255,255,.14)}
+.round:active{transform:scale(.94)}
+.round svg{width:20px;height:20px}
+
+@media (max-width:820px){
+  .intro{max-width:24ch;font-size:14px}
+  .info{max-width:none;right:var(--pad);bottom:96px}
+  .slide-info p{font-size:14px}
+  .go{left:var(--pad);transform:none;bottom:22px}
+  .go a{padding:13px 18px;font-size:14px}
+  .go .long{display:none}.go .short{display:inline}
+  .ctrl{bottom:22px}
+  .count,.dots{display:none}
+  .round{width:46px;height:46px}
+  .prod{top:47%}.bit{top:47%}
+  .bw{width:84vw}
+  .word{font-size:clamp(110px,34vw,200px)}
+}
+
+/* 2. marquee band + what we build */
+#build{background:var(--ink);color:#f4f4f4;margin:0 14px;border-radius:30px;overflow:hidden;padding:clamp(50px,8vh,80px) 0 clamp(50px,8vh,80px)}
+.marq{overflow:hidden;white-space:nowrap}
+.marq__row{display:inline-flex;gap:.4em;font-size:clamp(64px,10vw,170px);will-change:transform}
+.marq__row span{display:inline-block}
+.marq__row .o{color:transparent;-webkit-text-stroke:2px #f4f4f4}
+.marq__row .s{color:var(--lime)}
+.marq--2 .marq__row{color:#ff4f9a}
+.badges{display:flex;justify-content:center;gap:clamp(12px,2vw,28px);margin:clamp(30px,5vh,50px) var(--pad) 0;flex-wrap:wrap}
+.badge{width:clamp(108px,11vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;background:#f4f4f4;color:var(--ink);padding:14px;
+  transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.badge:hover{transform:translateY(-4px) rotate(-6deg)}
+.badge b{font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:clamp(34px,3.6vw,52px);line-height:1}
+.badge span{font-size:12px;font-weight:700;line-height:1.2;margin-top:4px}
+.badge--red{background:#e8562a;color:#fff}.badge--lime{background:var(--lime)}
+
+#services{padding:clamp(80px,13vh,140px) calc(14px + var(--pad)) clamp(60px,10vh,100px)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(30px,5vh,50px)}
+.sec-head h2{margin:0;font-size:clamp(54px,8vw,128px)}
+.sec-head p{margin:0;max-width:36ch;font-size:16px;font-weight:500}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{position:relative;display:block;text-decoration:none;border-radius:26px;overflow:hidden;min-height:460px;padding:26px;color:#fff;background:var(--bg);transition:transform .25s}
+.card:hover{transform:translateY(-2px)}
+.card h3{margin:0;font-size:clamp(40px,4vw,64px)}
+.card p{margin:10px 0 0;max-width:28ch;font-size:15px;font-weight:500;position:relative;z-index:2}
+.card .ghost{position:absolute;right:-.06em;bottom:-.14em;font-size:clamp(130px,14vw,230px);color:rgba(255,255,255,.14);transition:transform .7s cubic-bezier(.2,1,.3,1)}
+.card:hover .ghost{transform:translateX(-6%)}
+.card .ph{position:absolute;right:26px;bottom:-60px;width:clamp(130px,12vw,180px);transform:rotate(8deg);transition:transform .5s cubic-bezier(.2,1.3,.4,1);z-index:1}
+.card:hover .ph{transform:rotate(3deg) translateY(-18px)}
+.card .ph img{transition:transform .6s}
+.card:hover .ph img{transform:scale(1.03)}
+@media (max-width:900px){.svc{grid-template-columns:1fr}.card{min-height:380px}}
+
+/* 3. process, scroll-driven word swap */
+#process{height:420vh;position:relative}
+#process .stage{position:sticky;top:14px;height:calc(100vh - 28px);height:calc(100svh - 28px);margin:0 14px;border-radius:30px;overflow:hidden;background:#fff;display:grid;place-items:center;transition:background-color .6s}
+#process .words .word{color:var(--ink)}
+.p-copy{position:absolute;left:var(--pad);top:clamp(70px,10vh,100px);z-index:3;max-width:32ch}
+.p-copy .tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.p-copy h2{margin:8px 0 0;font-size:clamp(24px,2.4vw,34px);line-height:1.05;font-weight:800}
+.p-step{position:absolute;left:50%;bottom:clamp(30px,8vh,80px);transform:translateX(-50%);z-index:3;text-align:center;width:min(90vw,44ch)}
+.p-step p{margin:0;font-size:clamp(16px,1.4vw,20px);font-weight:600;display:none}
+.p-step p.is-on{display:block;animation:rise .6s both}
+.p-num{position:absolute;right:var(--pad);top:clamp(70px,10vh,100px);z-index:3;font-family:"Anton",Impact,sans-serif;font-size:clamp(40px,5vw,80px);line-height:1}
+
+/* 4. contact */
+#contact{margin:14px;border-radius:30px;overflow:hidden;position:relative;min-height:calc(100svh - 28px);background:#e8562a;color:#fff;display:grid;place-items:center;text-align:center;padding:80px var(--pad)}
+#contact .hello{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(130px,27vw,460px);color:#f27a4c;pointer-events:none}
+#contact .hello span{display:inline-block;transform:translateY(var(--y,0))}
+.c-in{position:relative;z-index:3}
+.c-in h2{margin:0 0 10px;font-size:clamp(30px,3.6vw,54px);font-weight:800;line-height:1.02}
+.c-in p{margin:0 auto 26px;max-width:36ch;font-weight:500}
+.c-in a.mail{display:inline-flex;gap:10px;align-items:center;padding:18px 28px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:17px;transition:transform .15s}
+.c-in a.mail:hover{transform:translateY(-2px)}
+.c-in a.mail:active{transform:translateY(1px) scale(.98)}
+.c-bits img{position:absolute;width:clamp(54px,6vw,96px);border-radius:24%;box-shadow:0 20px 30px -12px rgba(0,0,0,.45);animation:drift 5s ease-in-out infinite}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:18px calc(14px + var(--pad)) 28px;font-size:13px;font-weight:600}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  #process{height:auto}
+  #process .stage{position:relative}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<div class="frame">
+  <section class="hero" id="top" aria-roledescription="carousel" aria-label="Apps and websites by Bluestem Software" data-hero>
+    <header class="nav">
+      <a class="brand" href="#top"><img src="../img/logo.svg" alt="" width="30" height="30">Bluestem Software</a>
+      <nav class="links" aria-label="Primary"><a href="#top">Apps</a><a href="#top">Work</a><a href="#services">Services</a><a href="#process">Process</a></nav>
+      <a class="pill" href="#contact">Start a project</a>
+    </header>
+    <h1 class="intro">Websites and iPhone apps, made by a small studio in Park River, North Dakota.</h1>
+
+    <div class="words big" aria-hidden="true" data-words></div>
+    <div class="bits" aria-hidden="true" data-bits-back></div>
+    <div class="prods" data-prods></div>
+    <div class="bits bits--front" aria-hidden="true" data-bits-front></div>
+
+    <div class="info" data-info aria-live="polite"></div>
+    <div class="go" data-go></div>
+    <div class="ctrl">
+      <span class="count"><span data-count>01</span> <em>/ 05</em></span>
+      <span class="dots" data-dots></span>
+      <button class="round" type="button" data-prev aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="round" type="button" data-next aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </section>
+</div>
+
+<section id="build" aria-label="What we build">
+  <div class="marq marq--1"><div class="marq__row big" data-marq="1"></div></div>
+  <div class="marq marq--2"><div class="marq__row big" data-marq="-1"></div></div>
+  <div class="badges">
+    <div class="badge"><b>2</b><span>apps on the App Store</span></div>
+    <div class="badge badge--red"><b>1</b><span>app in open beta</span></div>
+    <div class="badge badge--lime"><b>2</b><span>client sites live</span></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="sec-head">
+    <h2 class="big">Built to order</h2>
+    <p>If you need a website or an iPhone app for your business, club or idea, we design it, build it and look after it.</p>
+  </div>
+  <div class="svc">
+    <a class="card" href="#contact" style="--bg:#1d3557">
+      <h3 class="big">Websites</h3>
+      <p>Clean, fast, mobile-friendly sites, from a one-pager to a multi-page site with forms, events or a store.</p>
+      <span class="ghost big" aria-hidden="true">Web</span>
+      <div class="ph ph--site"><img src="../img/brundin-phone-home.jpg" alt="Brundin Builders site on a phone" width="390" height="844" loading="lazy"></div>
+    </a>
+    <a class="card" href="#contact" style="--bg:#ff4f9a">
+      <h3 class="big">iPhone apps</h3>
+      <p>Custom iPhone apps from the developer behind Rust Strength, Shelfsmith and Orbit Arena. From idea to App Store.</p>
+      <span class="ghost big" aria-hidden="true">App</span>
+      <div class="ph"><img src="../img/ss-pantry.jpg" alt="Shelfsmith pantry screen" width="520" height="1130" loading="lazy"></div>
+    </a>
+    <a class="card" href="#contact" style="--bg:#141414">
+      <h3 class="big">Care</h3>
+      <p>Hosting, edits and fixes after launch, so your site never goes stale.</p>
+      <span class="ghost big" aria-hidden="true">Care</span>
+      <div class="ph ph--site"><img src="../img/gfyr-phone-store.jpg" alt="gfyr.org store on a phone" width="390" height="844" loading="lazy"></div>
+    </a>
+  </div>
+</section>
+
+<section id="process" aria-label="How a project goes" data-process>
+  <div class="stage">
+    <div class="p-copy"><span class="tag">How it goes</span><h2>Five steps, from first call to years of care.</h2></div>
+    <div class="p-num"><span data-pnum>01</span></div>
+    <div class="words big" aria-hidden="true" data-pwords></div>
+    <div class="p-step" data-psteps>
+      <p class="is-on">We talk through what your business needs the site or app to do.</p>
+      <p>Pages laid out for phones first, then for bigger screens.</p>
+      <p>Fast, hand-built pages and apps with your own photos and words.</p>
+      <p>It goes live on your domain or the App Store.</p>
+      <p>Hosting, edits and fixes, so it never goes stale.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="hello big" aria-hidden="true" data-hello></div>
+  <div class="c-bits" aria-hidden="true">
+    <img src="../img/icon-orbit-arena.png" alt="" style="left:12%;top:18%;animation-delay:-1s">
+    <img src="../img/icon-rust-strength.png" alt="" style="right:14%;top:22%;animation-delay:-2.5s">
+    <img src="../img/icon-shelfsmith.png" alt="" style="left:18%;bottom:16%;animation-delay:-3.5s">
+  </div>
+  <div class="c-in">
+    <h2>Have something to build?</h2>
+    <p>Tell us about your project and we will get back to you.</p>
+    <a class="mail" href="mailto:rhett@bluestemsoftware.com">Email Bluestem Software <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <span>Bluestem Software LLC · 6th Street West, Park River, North Dakota</span>
+  <span><a href="https://crm.bluestemsoftware.com">Team login</a> · © 2026 Bluestem Software LLC</span>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DUR = 6000;
+  const phone = (src, alt, site) => `<div class="ph${site ? ' ph--site' : ''}"><img src="../img/${src}" alt="${alt}" width="${site ? 390 : 520}" height="${site ? 844 : 1130}"></div>`;
+  const browser = (src, url, alt) => `<div class="bw"><div class="bw__bar"><i></i><i></i><i></i><b>${url}</b></div><img src="../img/${src}" alt="${alt}" width="1440" height="900"></div>`;
+  const icon = n => `<img class="b-icon" src="../img/icon-${n}.png" alt="">`;
+  // each piece: [html, x, y, rotate, scale, delay, front?]  (x, y as vw / vh-ish percentages of the card)
+  const SLIDES = [
+    { word: 'Orbit', c: '#ff4f9a', wc: '#ffc2de', fg: '#fff', tag: 'iPhone app · Available now', name: 'Orbit Arena',
+      text: 'Satisfying physics sims you can play. Every bounce plays the next note of a classic melody.',
+      go: ['Get Orbit Arena', 'Get the app', 'https://apps.apple.com/us/app/id6828600863'],
+      prod: phone('oa-race.jpg', 'Orbit Arena country marble race'),
+      bits: [[icon('orbit-arena'), '-22vw', '-20vh', '-12deg', 1, 0, 1], ['<i class="b-ring" style="--k:#5ff2ff"></i>', '20vw', '-24vh', '0deg', 1, .05], ['<i class="b-ring" style="--k:#ffe14d"></i>', '-25vw', '16vh', '0deg', .8, .1],
+             ['<i class="b-ball" style="--k:#ffe14d"></i>', '15vw', '14vh', '0deg', 1, .08, 1], ['<i class="b-ball" style="--k:#5ff2ff"></i>', '-12vw', '-2vh', '0deg', .8, .12, 1], ['<i class="b-ball" style="--k:#a6ff6b"></i>', '26vw', '2vh', '0deg', 1.2, .15]] },
+    { word: 'Rust', c: '#e8562a', wc: '#ffad8a', fg: '#fff', tag: 'iPhone app · Available now', name: 'Rust Strength',
+      text: 'Tells you what weight to put on the bar for your next set. Log weight, reps and effort, and it learns your strength.',
+      go: ['Get Rust Strength', 'Get the app', 'https://apps.apple.com/us/app/rust-strength/id6811736131'],
+      prod: phone('rs-suggestion.jpg', 'Rust Strength suggesting 230 pounds for the next set'),
+      bits: [[icon('rust-strength'), '18vw', '-22vh', '10deg', 1, 0, 1], ['<i class="b-plate"></i>', '-22vw', '-14vh', '0deg', 1, .05], ['<i class="b-plate"></i>', '24vw', '14vh', '0deg', .7, .1],
+             ['<span class="b-chip">230 lb<small>next set</small></span>', '-16vw', '12vh', '-6deg', 1, .1, 1], ['<i class="b-plate"></i>', '-28vw', '22vh', '0deg', .55, .14]] },
+    { word: 'Shelf', c: '#f3e6c8', wc: '#e3cc98', fg: '#1d2a1f', tag: 'iPhone app · Open beta', name: 'Shelfsmith',
+      text: 'Scan a grocery receipt, fill a shared pantry, and see what you can cook tonight.',
+      go: ['Join the Shelfsmith beta', 'Join the beta', 'https://testflight.apple.com/join/tEdnNdDY'],
+      prod: phone('ss-cook.jpg', 'Shelfsmith showing recipes you can cook tonight'),
+      bits: [[icon('shelfsmith'), '-20vw', '-22vh', '-10deg', 1, 0, 1], ['<i class="b-receipt"></i>', '20vw', '-12vh', '12deg', 1, .05], ['<i class="b-leaf"></i>', '-24vw', '12vh', '20deg', 1, .1],
+             ['<i class="b-leaf"></i>', '16vw', '18vh', '-40deg', .7, .12, 1], ['<span class="b-chip">Cook tonight<small>from your pantry</small></span>', '-12vw', '4vh', '6deg', 1, .14, 1]] },
+    { word: 'Brundin', c: '#1d3557', wc: '#33598e', fg: '#fff', tag: 'Client website', name: 'Brundin Builders',
+      text: 'Home builder and remodeler in Grand Forks. A site that leads with their work and makes a free estimate one tap away.',
+      go: ['Visit brundinbuilders.com', 'Visit the site', 'https://brundinbuilders.com'],
+      prod: browser('brundin-home.jpg', 'brundinbuilders.com', 'Brundin Builders home page'),
+      bits: [[phone('brundin-phone-home.jpg', 'Brundin Builders on a phone', 1), '27vw', '8vh', '8deg', .62, .1, 1], ['<i class="b-roof"></i>', '-29vw', '-18vh', '-8deg', 1, 0], ['<span class="b-chip">Free estimate<small>one tap away</small></span>', '-24vw', '18vh', '-6deg', 1, .08, 1],
+             ['<i class="b-roof"></i>', '24vw', '-24vh', '10deg', .6, .12]] },
+    { word: 'GFYR', c: '#0f0f11', wc: '#c8102e', fg: '#fff', tag: 'Client website', name: 'Grand Forks Young Republicans',
+      text: 'A multi-page site for a local organization, with events, a merch store, and membership and donation links.',
+      go: ['Visit gfyr.org', 'Visit the site', 'https://gfyr.org'],
+      prod: browser('gfyr-home.jpg', 'gfyr.org', 'Grand Forks Young Republicans home page'),
+      bits: [[phone('gfyr-phone-store.jpg', 'gfyr.org store on a phone', 1), '-27vw', '8vh', '-8deg', .62, .1, 1], ['<i class="b-slash"></i>', '26vw', '-20vh', '0deg', 1, 0], ['<i class="b-slash"></i>', '29vw', '-15vh', '0deg', .7, .05],
+             ['<i class="b-star"></i>', '24vw', '20vh', '14deg', 1, .1, 1], ['<i class="b-star"></i>', '-22vw', '-22vh', '-10deg', .7, .14]] }
+  ];
+
+  const hero = document.querySelector('[data-hero]');
+  const $ = s => hero.querySelector(s);
+  const words = $('[data-words]'), prods = $('[data-prods]'), back = $('[data-bits-back]'), front = $('[data-bits-front]');
+  const info = $('[data-info]'), go = $('[data-go]'), dots = $('[data-dots]'), count = $('[data-count]');
+  const letters = w => [...w].map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join('');
+
+  SLIDES.forEach((s, n) => {
+    words.insertAdjacentHTML('beforeend', `<div class="word">${letters(s.word)}</div>`);
+    prods.insertAdjacentHTML('beforeend', `<div class="prod" aria-hidden="true"><div class="bob">${s.prod}</div></div>`);
+    s.bits.forEach(([html, x, y, r, sc, d, f]) => (f ? front : back).insertAdjacentHTML('beforeend',
+      `<div class="bit" data-s="${n}" style="--x:${x};--y:${y};--r:${r};--s:${sc};--d:${d}s">${html}</div>`));
+    info.insertAdjacentHTML('beforeend', `<div class="slide-info"><span class="tag">${s.tag}</span><h2>${s.name}</h2><p>${s.text}</p></div>`);
+    go.insertAdjacentHTML('beforeend', `<a href="${s.go[2]}" target="_blank" rel="noopener"><span class="long">${s.go[0]}</span><span class="short">${s.go[1]}</span> <span aria-hidden="true">↗</span></a>`);
+    dots.insertAdjacentHTML('beforeend', '<i></i>');
+  });
+
+  let cur = -1, timer = null, paused = false;
+  function show(n) {
+    n = (n + SLIDES.length) % SLIDES.length;
+    const s = SLIDES[n];
+    const set = (list, i) => [...list].forEach((el, k) => {
+      el.classList.toggle('is-out', k === cur && k !== n);
+      el.classList.toggle('is-on', k === n);
+      if (k !== n && k !== cur) el.classList.remove('is-out');
+    });
+    set(words.children); set(prods.children);
+    [...hero.querySelectorAll('.bit')].forEach(el => {
+      const k = +el.dataset.s;
+      el.classList.toggle('is-out', k === cur && k !== n);
+      el.classList.toggle('is-on', k === n);
+    });
+    [...prods.children].forEach((el, k) => el.setAttribute('aria-hidden', k !== n));
+    [...info.children].forEach((el, k) => el.classList.toggle('is-on', k === n));
+    [...go.children].forEach((el, k) => el.classList.toggle('is-on', k === n));
+    [...dots.children].forEach((el, k) => { el.classList.remove('is-on'); void el.offsetWidth; el.classList.toggle('is-on', k === n); });
+    hero.style.setProperty('--c', s.c); hero.style.setProperty('--wc', s.wc); hero.style.setProperty('--fg', s.fg);
+    document.querySelector('meta[name=theme-color]').content = s.c;
+    count.textContent = String(n + 1).padStart(2, '0');
+    cur = n;
+    schedule();
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (!reduce && !paused) timer = setTimeout(() => show(cur + 1), DUR);
+  }
+  const pause = v => { paused = v; hero.classList.toggle('is-paused', v); if (v) clearTimeout(timer); else schedule(); };
+  hero.addEventListener('pointerenter', () => pause(true));
+  hero.addEventListener('pointerleave', () => pause(false));
+  hero.addEventListener('focusin', () => pause(true));
+  hero.addEventListener('focusout', e => { if (!hero.contains(e.relatedTarget)) pause(false); });
+  document.addEventListener('visibilitychange', () => pause(document.hidden));
+  $('[data-next]').addEventListener('click', () => show(cur + 1));
+  $('[data-prev]').addEventListener('click', () => show(cur - 1));
+  addEventListener('keydown', e => {
+    if (hero.getBoundingClientRect().bottom < innerHeight / 2) return;
+    if (e.key === 'ArrowRight') show(cur + 1);
+    if (e.key === 'ArrowLeft') show(cur - 1);
+  });
+  let sx = null;
+  hero.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
+  hero.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
+  show(0);
+
+  /* each giant word fills the card width, like BURGER in the reel */
+  function fit(box, frac, hmax) {
+    const W = box.clientWidth, H = box.clientHeight;
+    [...box.querySelectorAll('.word')].forEach(w => {
+      w.style.fontSize = '100px';
+      const nat = w.scrollWidth || 1;
+      w.style.fontSize = Math.min(100 * frac * W / nat, H * hmax) + 'px';
+    });
+  }
+  const fitAll = () => { fit(words, .94, .62); fit(document.querySelector('[data-pwords]'), .9, .6); };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitAll);
+  addEventListener('resize', fitAll);
+
+  /* marquee rows: constant drift plus scroll speed */
+  const rows = [...document.querySelectorAll('[data-marq]')];
+  const row1 = ['Websites', '<span class="s">✦</span>', '<span class="o">iPhone apps</span>', '<span class="s">✦</span>', 'Care and updates', '<span class="s">✦</span>'].join(' ');
+  const row2 = ['<span class="o">Made in North Dakota</span>', '✦', 'Park River', '✦', '<span class="o">Grand Forks</span>', '✦'].join(' ');
+  rows.forEach((r, i) => r.innerHTML = `<span>${(i ? row2 : row1)} </span>`.repeat(4));
+  let drift = 0, last = performance.now(), lastY = scrollY, boost = 0;
+  function marq(now) {
+    const dt = Math.min(64, now - last); last = now;
+    const dy = scrollY - lastY; lastY = scrollY;
+    boost = boost * .9 + Math.abs(dy) * .15;
+    drift += dt * (.05 + boost * .02);
+    rows.forEach(r => {
+      const w = r.firstElementChild.offsetWidth || 1;
+      const x = (drift % w);
+      r.style.transform = `translateX(${r.dataset.marq === '1' ? -x : x - w}px)`;
+    });
+    if (!reduce) requestAnimationFrame(marq);
+  }
+  requestAnimationFrame(marq);
+
+  /* process: word changes with scroll */
+  const proc = document.querySelector('[data-process]');
+  const pw = proc.querySelector('[data-pwords]');
+  const steps = ['Discuss', 'Design', 'Build', 'Launch', 'Care'];
+  const tints = ['#ffffff', '#d4f25a', '#ffc2de', '#ffad8a', '#cfe0f7'];
+  steps.forEach(w => pw.insertAdjacentHTML('beforeend', `<div class="word">${letters(w)}</div>`));
+  const pstage = proc.querySelector('.stage'), pnum = proc.querySelector('[data-pnum]'), ptexts = [...proc.querySelectorAll('[data-psteps] p')];
+  let pcur = -1;
+  function paintProc() {
+    const r = proc.getBoundingClientRect(), h = proc.offsetHeight - innerHeight;
+    const p = h > 0 ? Math.min(1, Math.max(0, -r.top / h)) : 0;
+    const n = Math.min(steps.length - 1, Math.floor(p * steps.length));
+    if (n === pcur) return;
+    [...pw.children].forEach((el, k) => { el.classList.toggle('is-out', k === pcur && k !== n); el.classList.toggle('is-on', k === n); if (k !== n && k !== pcur) el.classList.remove('is-out'); });
+    ptexts.forEach((el, k) => el.classList.toggle('is-on', k === n));
+    pnum.textContent = String(n + 1).padStart(2, '0');
+    pstage.style.backgroundColor = tints[n];
+    pcur = n;
+  }
+
+  /* contact: letters of HELLO bounce with scroll */
+  const hello = document.querySelector('[data-hello]');
+  hello.innerHTML = `<div style="display:flex">${letters('Hello')}</div>`;
+  const hs = [...hello.firstElementChild.children];
+  function paintHello() {
+    const r = hello.getBoundingClientRect();
+    const p = 1 - Math.min(1, Math.max(0, r.top / innerHeight));
+    hs.forEach((el, i) => el.style.setProperty('--y', `${(1 - p) * (i % 2 ? 40 : -40) * (i + 1) * .5}px`));
+  }
+  let tick = false;
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { paintProc(); if (!reduce) paintHello(); tick = false; }); } }, { passive: true });
+  paintProc(); paintHello();
+})();
+</script>
+</body>
+</html>
