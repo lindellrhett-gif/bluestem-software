@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bluestem Software</title>
-  <meta name="description" content="Bluestem Software LLC is an independent software studio in North Dakota. Rust Strength, Shelfsmith, Orbit Arena, and custom websites and apps for clients.">
+  <meta name="description" content="Bluestem Software LLC is a studio in Park River, North Dakota. We build websites and iPhone apps for local businesses, and make Rust Strength, Shelfsmith and Orbit Arena.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
@@ -12,139 +12,262 @@
   <link rel="canonical" href="https://bluestemsoftware.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Bluestem Software">
-  <meta property="og:description" content="Independent software studio in North Dakota. Rust Strength, Shelfsmith, Orbit Arena, and custom websites and apps for clients.">
+  <meta property="og:description" content="Websites and iPhone apps, built piece by piece in Park River, North Dakota.">
   <meta property="og:url" content="https://bluestemsoftware.com/">
-  <meta name="theme-color" content="#06080c">
+  <meta name="theme-color" content="#e4e5e8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to main content</a>
-  <header class="nav">
-    <div class="wrap">
-      <a class="brand" href="#top" aria-label="Bluestem Software home"><img src="favicon.svg" alt="" width="28" height="28"><span>Bluestem Software</span></a>
-      <nav class="links" aria-label="Primary">
-        <a href="#apps">Apps</a><a href="#work">Work</a><a href="#services">Services</a>
-        <a class="pill" href="#contact">Start a project</a>
-      </nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" data-nav>
+  <a class="brand" href="#build" aria-label="Bluestem Software home"><img src="favicon.svg" alt="" width="30" height="30"><span>Bluestem Software</span></a>
+  <nav class="links" aria-label="Primary"><a href="#apps">Apps</a><a href="#launch">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  <a class="btn btn--key" href="#contact">Start a project</a>
+</header>
+
+<main id="main">
+  <!-- 1. The Brundin Builders site, in layers, settling together on scroll -->
+  <section id="build" class="pin" data-pin data-tone="light" aria-label="How a website comes together">
+    <div class="stage">
+      <div class="copy">
+        <span class="mono">Park River, North Dakota</span>
+        <h1 class="display">Websites and iPhone apps, <em>built piece by piece.</em></h1>
+        <p>Bluestem Software is a small studio that designs, builds and runs sites and apps for local businesses. This is the Brundin Builders site, coming together.</p>
+        <div class="actions">
+          <a class="btn btn--key" href="#contact">Start a project <span aria-hidden="true">→</span></a>
+          <a class="btn btn--plain" href="#apps">See our apps <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="steps" aria-hidden="true">
+          <div class="steps__top"><span class="mono">How it comes together</span><span class="mono"><span data-num>01</span> / 04</span></div>
+          <div class="tabs">
+            <div class="tab is-on">Discuss<i></i></div><div class="tab">Design<i></i></div><div class="tab">Build<i></i></div><div class="tab">Launch<i></i></div>
+          </div>
+          <div class="notes">
+            <p class="note is-on">We talk through what your business needs the site to do.</p>
+            <p class="note">Pages laid out for phones first, then for bigger screens.</p>
+            <p class="note">Fast, hand-built pages with your own photos and words.</p>
+            <p class="note">It goes live, and we keep it hosted and current.</p>
+          </div>
+        </div>
+      </div>
+      <div class="object">
+        <div class="scene" aria-hidden="true">
+          <div class="site" data-site>
+            <div class="site__in">
+              <div class="piece piece--bar"><i></i><i></i><i></i><b>brundinbuilders.com</b></div>
+              <div class="piece piece--img"></div>
+              <div class="piece piece--img"></div>
+              <div class="piece piece--img"></div>
+              <div class="piece piece--img"></div>
+              <div class="piece piece--img"></div>
+              <div class="piece piece--img"></div>
+            </div>
+            <div class="site__shadow"></div>
+          </div>
+        </div>
+        <div class="live mono">Live at&nbsp;<a href="https://brundinbuilders.com" target="_blank" rel="noopener">brundinbuilders.com</a></div>
+      </div>
     </div>
-  </header>
+  </section>
 
-  <main id="main">
-    <div class="hero" id="top">
-      <div class="wrap">
-        <a class="chip" href="#apps"><span class="dot"></span><span><b>Orbit Arena</b> is now on the App Store</span><span class="go">See it</span></a>
-        <h1>Software with a straight edge.</h1>
-        <p class="lead">Bluestem Software is an independent studio in North Dakota. We make iPhone apps people use every day, and build websites and apps for clients who want them done right.</p>
-        <p class="cta">
-          <a class="btn primary" href="#apps">Explore our apps</a>
-          <a class="btn" href="#contact">Commission a project</a>
-        </p>
-        <div class="phones" aria-label="Screens from Shelfsmith, Rust Strength and Orbit Arena">
-          <div class="phone"><img src="assets/ss-cook.jpg" alt="Shelfsmith showing recipes you can cook tonight" width="520" height="1130"></div>
-          <div class="phone"><img src="assets/rs-suggestion.jpg" alt="Rust Strength suggesting 230 pounds for the next set" width="520" height="1127"></div>
-          <div class="phone"><img src="assets/oa-escape.jpg" alt="Orbit Arena glowing rings with a ball escaping" width="520" height="1130"></div>
+  <!-- 2. Our three apps, stacked, fanning out -->
+  <section id="apps" class="pin" data-pin data-tone="dark">
+    <div class="stage">
+      <div class="copy">
+        <span class="mono">Our own apps</span>
+        <h2 class="display h2">Three iPhone apps we make ourselves.</h2>
+        <p>Each one does a single job well, loads fast and keeps your data private. Client work gets the same care.</p>
+      </div>
+      <div class="object">
+        <div class="deck">
+          <article class="card" data-card>
+            <img class="icon" loading="lazy" decoding="async" src="assets/icon-rust-strength.png" alt="" width="360" height="360">
+            <div class="ph"><img loading="lazy" decoding="async" src="assets/rs-suggestion.jpg" alt="Rust Strength suggesting 230 pounds for the next set" width="520" height="1127"></div>
+            <div class="meta"><h3>Rust Strength</h3><span class="mono">On the App Store</span><p>Tells you what weight to put on the bar for your next set.</p><a href="https://apps.apple.com/us/app/rust-strength/id6811736131" target="_blank" rel="noopener">Get the app ↗</a></div>
+          </article>
+          <article class="card" data-card>
+            <img class="icon" loading="lazy" decoding="async" src="assets/icon-shelfsmith.png" alt="" width="360" height="360">
+            <div class="ph"><img loading="lazy" decoding="async" src="assets/ss-cook.jpg" alt="Shelfsmith showing recipes you can cook tonight" width="520" height="1130"></div>
+            <div class="meta"><h3>Shelfsmith</h3><span class="mono beta">Open beta</span><p>Scan a grocery receipt and see what you can cook tonight.</p><a href="https://testflight.apple.com/join/tEdnNdDY" target="_blank" rel="noopener">Join the beta ↗</a></div>
+          </article>
+          <article class="card" data-card>
+            <img class="icon" loading="lazy" decoding="async" src="assets/icon-orbit-arena.png" alt="" width="360" height="360">
+            <div class="ph"><img loading="lazy" decoding="async" src="assets/oa-race.jpg" alt="Orbit Arena country marble race" width="520" height="1130"></div>
+            <div class="meta"><h3>Orbit Arena</h3><span class="mono">On the App Store</span><p>Physics sims you can play, where every bounce plays a note.</p><a href="https://apps.apple.com/us/app/id6828600863" target="_blank" rel="noopener">Get the app ↗</a></div>
+          </article>
         </div>
       </div>
-      <div class="phones-fade"></div>
-      <div class="wrap trust"><span>Live on the App Store</span><span>iPhone &amp; web</span><span>Private by design</span><span>Made in North Dakota</span></div>
     </div>
+  </section>
 
-    <section id="apps">
-      <div class="wrap">
-        <p class="eyebrow">Our apps</p>
-        <h2>Three apps. One standard.</h2>
-        <p class="sub">Each one does a single thing well, loads fast, works offline where it can, and respects your data.</p>
-
-        <div class="bento">
-          <article class="tile t-rs">
-            <span class="glow"></span>
-            <div class="app-head"><img loading="lazy" decoding="async" src="assets/icon-rust-strength.png" alt="Rust Strength app icon" width="56" height="56"><div><h3>Rust Strength</h3><span class="status">Available now</span></div></div>
-            <p>Tells you what weight to put on the bar for your next set. Log weight, reps and effort, and it learns your strength.</p>
-            <div class="row"><a class="btn primary" href="https://apps.apple.com/us/app/rust-strength/id6811736131">Download on the App Store<span class="sr"> for Rust Strength</span></a><a class="ghost" href="rust-strength/">Support &amp; legal<span class="sr"> for Rust Strength</span></a></div>
-            <div class="phone shot"><img loading="lazy" decoding="async" src="assets/rs-suggestion.jpg" alt="" width="520" height="1127"></div>
-          </article>
-
-          <article class="tile t-ss">
-            <span class="glow"></span>
-            <div class="app-head"><img loading="lazy" decoding="async" src="assets/icon-shelfsmith.png" alt="Shelfsmith app icon" width="56" height="56"><div><h3>Shelfsmith</h3><span class="status beta">Open beta</span></div></div>
-            <p>Scan a grocery receipt, fill a shared pantry, and see what you can cook tonight.</p>
-            <div class="row"><a class="btn primary" href="https://testflight.apple.com/join/tEdnNdDY">Join the TestFlight beta</a><a class="ghost" href="shelfsmith/">Support &amp; legal<span class="sr"> for Shelfsmith</span></a></div>
-            <div class="phone shot"><img loading="lazy" decoding="async" src="assets/ss-pantry.jpg" alt="" width="520" height="1130"></div>
-          </article>
-
-          <article class="tile t-oa">
-            <span class="glow"></span>
-            <div class="copy">
-              <div class="app-head"><img loading="lazy" decoding="async" src="assets/icon-orbit-arena.png" alt="Orbit Arena app icon" width="56" height="56"><div><h3>Orbit Arena</h3><span class="status">Available now</span></div></div>
-              <p>Satisfying physics sims you can play. Pick a color, a country or a marble, watch the run, then build your own and save it as a video. Every bounce plays the next note of a classic melody.</p>
-              <div class="row"><a class="btn primary" href="https://apps.apple.com/us/app/id6828600863">Download on the App Store<span class="sr"> for Orbit Arena</span></a><a class="btn" href="https://lindellrhett-gif.github.io/orbit-arena/">Play in your browser</a><a class="ghost" href="https://lindellrhett-gif.github.io/orbit-arena/support.html">Support &amp; legal<span class="sr"> for Orbit Arena</span></a></div>
-            </div>
-            <div class="shots">
-              <div class="phone"><img loading="lazy" decoding="async" src="assets/oa-pick.jpg" alt="Orbit Arena: pick a color before the run" width="520" height="1130"></div>
-              <div class="phone"><img loading="lazy" decoding="async" src="assets/oa-race.jpg" alt="Orbit Arena race" width="520" height="1130"></div>
-            </div>
-          </article>
+  <!-- 3. GFYR site under a cover; lights come up, the cover lifts away -->
+  <section id="launch" class="pin" data-pin data-tone="dark">
+    <div class="stage">
+      <div class="beams" aria-hidden="true"><i class="beam"></i><i class="beam"></i><i class="beam"></i></div>
+      <div class="copy">
+        <span class="mono tag">Client launch</span>
+        <h2 class="display h2">Unveiling gfyr.org</h2>
+        <p>A multi-page site for Grand Forks Young Republicans, with events, a merch store, and membership and donation links.</p>
+        <div class="actions"><a class="btn btn--key" href="https://gfyr.org" target="_blank" rel="noopener" data-visit>Visit gfyr.org <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="object">
+        <div class="reveal" data-reveal>
+          <div class="glow"></div>
+          <div class="bw"><div class="bw__bar"><i></i><i></i><i></i><b>gfyr.org</b></div><img src="assets/gfyr-desktop.jpg" alt="Grand Forks Young Republicans home page: The future is ours" width="1280" height="800" loading="lazy" decoding="async"></div>
+          <div class="cover" aria-hidden="true"></div>
         </div>
       </div>
-    </section>
-
-    <section id="work" class="work">
-      <div class="wrap">
-        <p class="eyebrow">Selected work</p>
-        <h2>Sites we built for real people.</h2>
-        <p class="sub">The same care we put into our own apps goes into client websites: fast, readable on any screen, and easy for you to keep current.</p>
-        <div class="work-grid">
-          <a class="case" href="https://brundinbuilders.com">
-            <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">brundinbuilders.com</span></div>
-              <img loading="lazy" decoding="async" src="assets/brundin-desktop.jpg" alt="Brundin Builders website: Quality construction and renovation, built to last" width="1280" height="860">
-              <div class="mini"><img loading="lazy" decoding="async" src="assets/brundin-phone.jpg" alt="" width="390" height="844"></div>
-            </div>
-            <div class="case-info"><div><h3>Brundin Builders</h3><p>Home builder and remodeler in Grand Forks. A site that leads with their work and makes a free estimate one tap away.</p></div><span class="arrow" aria-hidden="true">&#8599;</span></div>
-          </a>
-          <a class="case" href="https://gfyr.org">
-            <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">gfyr.org</span></div>
-              <img loading="lazy" decoding="async" src="assets/gfyr-desktop.jpg" alt="Grand Forks Young Republicans website" width="1280" height="800">
-              <div class="mini"><img loading="lazy" decoding="async" src="assets/gfyr-phone.jpg" alt="" width="390" height="844"></div>
-            </div>
-            <div class="case-info"><div><h3>Grand Forks Young Republicans</h3><p>A multi-page site for a local organization, with events, a merch store, and membership and donation links.</p></div><span class="arrow" aria-hidden="true">&#8599;</span></div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section id="services">
-      <div class="wrap">
-        <p class="eyebrow">Services</p>
-        <h2>Built to order, kept running.</h2>
-        <p class="sub">If you need a website or an iPhone app for your business, club or idea, we design it, build it and look after it.</p>
-        <div class="svc">
-          <div><span class="n">01</span><h3>Websites</h3><p>Clean, fast, mobile-friendly sites, from a one-pager to a multi-page site with forms, events or a store.</p></div>
-          <div><span class="n">02</span><h3>Mobile apps</h3><p>Custom iPhone apps from the developer behind Rust Strength, Shelfsmith and Orbit Arena. From idea to App Store.</p></div>
-          <div><span class="n">03</span><h3>Care &amp; updates</h3><p>Hosting, edits and fixes after launch, so your site never goes stale.</p></div>
-        </div>
-        <div class="steps" aria-label="How a project runs"><span>Discuss</span><span>Design</span><span>Build</span><span>Launch</span><span>Care</span></div>
-      </div>
-    </section>
-
-    <section id="contact" style="padding-top:20px">
-      <div class="wrap">
-        <div class="final">
-          <p class="eyebrow">Contact</p>
-          <h2>Have something to build?</h2>
-          <p class="lead">Tell us about your project and we will get back to you.</p>
-          <p class="cta"><a class="btn primary" href="mailto:rhett@bluestemsoftware.com?subject=Project%20inquiry">Email us</a></p>
-          <a class="mail" href="mailto:rhett@bluestemsoftware.com">rhett@bluestemsoftware.com</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <div><p><strong>Bluestem Software LLC</strong></p><p>308 6th St W, Park River, ND 58270</p><p><a href="https://crm.bluestemsoftware.com" rel="nofollow">Team login</a></p></div>
-      <div><p>&copy; <span id="y">2026</span> Bluestem Software LLC. All rights reserved.</p><p>Trouble using this site? <a href="mailto:rhett@bluestemsoftware.com?subject=Website%20accessibility">Email us</a> and we will fix it.</p></div>
     </div>
-  </footer>
-  <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+  </section>
+
+  <!-- 4. Services as keycaps that press -->
+  <section id="services" data-tone="light">
+    <div class="head">
+      <h2 class="display h2">Built to order, kept running.</h2>
+      <p>If you need a website or an iPhone app for your business, club or idea, we design it, build it and look after it.</p>
+    </div>
+    <div class="keys">
+      <a class="keycap keycap--key" href="#contact"><span class="mono">01</span><h3>Websites</h3><p>Clean, fast, mobile-friendly sites, from a one-pager to a multi-page site with forms, events or a store.</p></a>
+      <a class="keycap" href="#contact"><span class="mono">02</span><h3>iPhone apps</h3><p>Custom iPhone apps from the developer behind Rust Strength, Shelfsmith and Orbit Arena, from idea to App Store.</p></a>
+      <a class="keycap" href="#contact"><span class="mono">03</span><h3>Care and updates</h3><p>Hosting, edits and fixes after launch, so your site never goes stale.</p></a>
+    </div>
+    <div class="process" aria-label="How a project goes"><span class="mono">How a project goes</span><span class="mini">Discuss</span><span class="mini">Design</span><span class="mini">Build</span><span class="mini">Launch</span><span class="mini">Care</span></div>
+  </section>
+</main>
+
+<footer id="contact" data-tone="dark">
+  <h2 class="display">Have something<span>to build?</span></h2>
+  <div class="row">
+    <a class="btn btn--key" href="mailto:rhett@bluestemsoftware.com?subject=Project%20inquiry">Email Bluestem Software <span aria-hidden="true">→</span></a>
+    <a class="mail" href="mailto:rhett@bluestemsoftware.com">rhett@bluestemsoftware.com</a>
+  </div>
+  <div class="foot">
+    <div class="foot__col">
+      <p><strong>Bluestem Software LLC</strong></p>
+      <p>308 6th St W, Park River, ND 58270</p>
+      <p><a href="https://crm.bluestemsoftware.com" rel="nofollow">Team login</a></p>
+    </div>
+    <div class="foot__col">
+      <p>Support and legal: <a href="rust-strength/">Rust Strength</a> · <a href="shelfsmith/">Shelfsmith</a> · <a href="https://lindellrhett-gif.github.io/orbit-arena/support.html">Orbit Arena</a></p>
+      <p>Play <a href="https://lindellrhett-gif.github.io/orbit-arena/">Orbit Arena in your browser</a></p>
+    </div>
+    <div class="foot__col">
+      <p>&copy; <span id="y">2026</span> Bluestem Software LLC. All rights reserved.</p>
+      <p>Trouble using this site? <a href="mailto:rhett@bluestemsoftware.com?subject=Website%20accessibility">Email us</a> and we will fix it.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const span = (p, a, b) => clamp((p - a) / (b - a));
+  const progress = el => {
+    const r = el.getBoundingClientRect(), h = el.offsetHeight - innerHeight;
+    return h <= 0 ? 1 : clamp(-r.top / h);
+  };
+
+  /* nav colour follows the section under it */
+  const nav = document.querySelector('[data-nav]');
+  const toned = [...document.querySelectorAll('[data-tone]')];
+  function paintNav() {
+    const under = toned.find(s => { const r = s.getBoundingClientRect(); return r.top <= 34 && r.bottom > 34; });
+    nav.classList.toggle('is-dark', !!under && under.dataset.tone === 'dark');
+  }
+
+  /* 1. the site in layers: an exploded view, like the keyboard in the reel */
+  const build = document.getElementById('build');
+  const site = document.querySelector('[data-site]');
+  const pieces = [...site.querySelectorAll('.piece')];
+  const tabs = [...build.querySelectorAll('.tab')];
+  const notes = [...build.querySelectorAll('.note')];
+  const num = build.querySelector('[data-num]');
+  const live = build.querySelector('.live');
+  let top = 5.06; const strip = (100 - 5.06) / 6;
+  pieces.slice(1).forEach((p, i) => {
+    p.style.top = top + '%'; p.style.height = strip + 0.05 + '%'; top += strip;
+    p.style.backgroundPosition = `0 ${i * 20}%`;
+  });
+  // apart: each layer lifted on its own level, nudged sideways a little, no spinning
+  const N = pieces.length;
+  const apart = pieces.map((_, i) => ({ z: (N - 1 - i) * 80 - 200, x: [0, -26, 18, -12, 24, -18, 10][i], y: (i - 3) * 18, rz: [0, -1.5, 1, -.5, 1.5, -1, .5][i] }));
+  let entered = reduce ? 1 : 0;
+  const t0 = performance.now();
+  const enterTick = now => { entered = ease(clamp((now - t0) / 1300)); if (entered < 1) requestAnimationFrame(enterTick); paint(); };
+
+  function paintBuild() {
+    const p = reduce ? 1 : progress(build);
+    const u = site.offsetWidth / 1000;
+    const g = ease(span(p, 0, .88));
+    const lift = 1 - entered;
+    site.style.transform = `translate(-50%,-50%) translate3d(0, ${lift * 6}%, ${-lift * 500}px)
+      scale(${lerp(.82, 1, g)}) rotateX(${lerp(52, 0, g)}deg) rotateZ(${lerp(-24, 0, g)}deg)`;
+    site.style.opacity = entered;
+    pieces.forEach((el, i) => {
+      const k = ease(span(p, .04 + i * .06, .5 + i * .06));
+      const a = apart[i], q = 1 - k;
+      el.style.transform = `translate3d(${a.x * u * q}px,${a.y * u * q}px,${a.z * u * q}px) rotateZ(${a.rz * q}deg)`;
+    });
+    const done = p > .9;
+    site.classList.toggle('is-done', done);
+    live.classList.toggle('is-on', done);
+    const s = Math.min(3, Math.floor(p * 4.1));
+    tabs.forEach((el, i) => { el.classList.toggle('is-on', i === s); el.style.setProperty('--f', clamp(p * 4.1 - i).toFixed(3)); });
+    notes.forEach((el, i) => el.classList.toggle('is-on', i === s));
+    num.textContent = String(s + 1).padStart(2, '0');
+  }
+
+  /* 2. app deck */
+  const apps = document.getElementById('apps');
+  const cards = [...apps.querySelectorAll('[data-card]')];
+  function paintApps() {
+    const p = reduce ? 1 : progress(apps);
+    // spread the phones as far as the column allows, never past its edges
+    const w = cards[0].offsetWidth, room = cards[0].parentElement.offsetWidth;
+    const gap = Math.min(w * 1.4, (room - w) / 2 - 8);
+    cards.forEach((el, i) => {
+      const k = ease(span(p, .06 + i * .07, .58 + i * .07));
+      const off = i - 1;
+      el.style.transform = `translate(-50%,-50%) translate3d(${lerp(off * 14, off * gap, k)}px,${lerp(30, 0, k)}px,${lerp(-i * 60, 0, k)}px)
+        rotateX(${lerp(50, 0, k)}deg) rotateZ(${lerp(-24 + i * 6, 0, k)}deg)`;
+      el.classList.toggle('is-open', k > .9);
+    });
+  }
+
+  /* 3. launch: beams come on one by one, the cover lifts from its top edge */
+  const launch = document.getElementById('launch');
+  const beams = [...launch.querySelectorAll('.beam')];
+  const cover = launch.querySelector('.cover');
+  const glow = launch.querySelector('.glow');
+  const shot = launch.querySelector('.bw img');
+  const visit = launch.querySelector('[data-visit]');
+  function paintLaunch() {
+    const p = reduce ? 1 : progress(launch);
+    beams.forEach((b, i) => b.style.opacity = (span(p, .04 + i * .09, .16 + i * .09) * .9).toFixed(3));
+    const k = ease(span(p, .34, .78));
+    cover.style.transform = `perspective(1400px) translateY(${-k * 70}%) rotateX(${k * 62}deg) scale(${1 - k * .12})`;
+    cover.style.opacity = (1 - span(p, .62, .8)).toFixed(3);
+    const lit = span(p, .5, .9);
+    shot.style.setProperty('--lit', (.2 + .8 * lit).toFixed(3));
+    shot.style.setProperty('--sat', (.3 + .7 * lit).toFixed(3));
+    glow.style.opacity = lit.toFixed(3);
+    visit.classList.toggle('is-on', lit > .8);
+  }
+
+  let ticking = false;
+  function paint() { paintNav(); paintBuild(); paintApps(); paintLaunch(); ticking = false; }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+  addEventListener('resize', paint);
+  paint();
+  if (!reduce) requestAnimationFrame(enterTick);
+})();
+</script>
 </body>
 </html>
