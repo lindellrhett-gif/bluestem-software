@@ -6,300 +6,344 @@
 <title>Bluestem Software · Motion mockup 1: Assembly</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Bluestem Software builds websites and iPhone apps in Park River, North Dakota. Mockup 1: the site assembles itself, piece by piece, as you scroll.">
-<meta name="theme-color" content="#cfd0d3">
+<meta name="theme-color" content="#e4e5e8">
 <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Motion mockup 1, "Assembly".
-   Taken from the reel's exploded keyboard: the real thing breaks into parts and the parts
-   snap together as you scroll, with a step counter (001 / 004) keeping time. */
+   From the reel's exploded keyboard: the real thing comes apart in layers and the layers
+   settle back together as you scroll, with a four-step counter keeping time.
+   Layout: one grid for every pinned section, copy in the left 5 columns, the object in the right 7. */
 :root{
-  --bg1:#e6e7e9; --bg2:#b9bbbf; --ink:#111214; --ink2:#55585e; --line:rgba(17,18,20,.16);
-  --key:#e8602c; --key-d:#b8441a; --dark:#0c0d0f; --dark2:#17181b; --paper:#f4f4f5;
-  --pad:clamp(16px,2.6vw,36px);
+  --bg:#e4e5e8; --bg-2:#d3d5d9; --ink:#121316; --ink-2:#53575e; --line:rgba(18,19,22,.14);
+  --dark:#0d0e10; --dark-2:#16171a; --on-dark:#f1f2f3; --on-dark-2:#a3a7ae; --line-dark:rgba(255,255,255,.1);
+  --key:#e3743a; --key-d:#b4541f; --blue:#2f5d8a; --live:#2fb36b;
+  --pad:clamp(20px,4vw,64px);
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.55;
-  background:linear-gradient(165deg,var(--bg1) 0%,#d3d4d7 45%,var(--bg2) 100%) fixed;-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--bg);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
+h1,h2,h3{text-wrap:balance}
 .skip{position:absolute;left:12px;top:-80px;z-index:99;background:#fff;padding:10px 14px;border-radius:8px}
 .skip:focus{top:12px}
 :focus-visible{outline:2px solid var(--key);outline-offset:3px}
-.mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.mono{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.display{font-weight:800;font-stretch:112%;text-transform:uppercase;letter-spacing:-.01em;line-height:1}
 
-/* nav */
-.nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:20px var(--pad);pointer-events:none;mix-blend-mode:difference;color:#fff}
-.nav a{pointer-events:auto;text-decoration:none}
-.brand{display:grid;grid-template-columns:auto auto;column-gap:26px;font-weight:700;font-size:13px;letter-spacing:.14em;line-height:1.2;font-stretch:115%}
-.brand span:nth-child(2){grid-column:2}
-.links{display:flex;gap:26px;font-size:12px;font-weight:600;letter-spacing:.06em}
-.links a{position:relative}
-.links a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+/* buttons: a key that steps up on hover and presses on click */
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;
+  transition:transform .14s ease,box-shadow .14s ease}
+.btn--key{background:linear-gradient(180deg,#ef8550,var(--key));color:#fff;box-shadow:0 5px 0 var(--key-d)}
+.btn--key:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--key-d)}
+.btn--key:active{transform:translateY(4px);box-shadow:0 1px 0 var(--key-d)}
+.btn--plain{color:inherit;padding:0 4px}
+.btn--plain span{transition:transform .2s}
+.btn--plain:hover span{transform:translateX(4px)}
+
+/* nav: a solid bar that follows the colour of the section under it */
+.nav{position:fixed;inset:0 0 auto;z-index:40;height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--pad);
+  background:rgba(228,229,232,.78);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line);transition:background .3s,color .3s,border-color .3s}
+.nav.is-dark{background:rgba(13,14,16,.72);color:var(--on-dark);border-color:var(--line-dark)}
+.nav a{text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.01em}
+.brand img{width:30px;height:30px;border-radius:7px}
+.links{display:flex;gap:30px;font-size:14px;font-weight:600}
+.links a{position:relative;padding:4px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .links a:hover::after{transform:scaleX(1)}
-.nav .cta{font-size:12px;font-weight:700;letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px}
-@media (max-width:760px){.links{display:none}}
+.nav .btn{height:40px;padding:0 16px;font-size:14px;box-shadow:0 4px 0 var(--key-d)}
+@media (max-width:820px){.links{display:none}}
 
-/* pinned sections */
+/* pinned sections share one grid */
 .pin{position:relative}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,96px);align-items:center;
+  padding:108px var(--pad) clamp(32px,6vh,64px)}
+.copy{display:flex;flex-direction:column;gap:22px;max-width:520px;position:relative;z-index:3}
+.copy p{margin:0;font-size:18px;color:var(--ink-2);max-width:40ch}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.object{position:relative;height:100%;min-height:0}
 
-/* 1. HERO: the exploded site */
-#build{height:330vh}
-.scene{position:absolute;inset:0;perspective:1700px;perspective-origin:55% 40%}
-.site{position:absolute;left:63%;top:50%;width:min(58vw,980px,100vh);transform-style:preserve-3d;
-  transform:translate(-50%,-50%);transition:opacity 1.2s ease}
+/* 1. HERO: the Brundin site in layers */
+#build{height:340vh}
+#build h1{margin:0;font-size:clamp(36px,4.3vw,66px)}
+#build h1 em{font-style:normal;color:var(--blue)}
+.scene{position:absolute;inset:0;perspective:2000px;perspective-origin:50% 30%}
+.site{position:absolute;left:50%;top:50%;width:min(100%,calc((100svh - 220px) * 1.52),900px);transform-style:preserve-3d;transform:translate(-50%,-50%)}
 .site__in{position:relative;transform-style:preserve-3d;aspect-ratio:1440/948}
-.piece{position:absolute;left:0;width:100%;transform-style:preserve-3d;will-change:transform;backface-visibility:hidden;
-  background-color:#fff;background-repeat:no-repeat;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
-.piece--bar{top:0;height:5.06%;background:#ececee;border-radius:12px 12px 0 0;display:flex;align-items:center;gap:7px;padding:0 1.4%;border-bottom:1px solid #d6d6d9}
-.piece--bar i{width:9px;height:9px;border-radius:50%;background:#c9c9cd}
-.piece--bar i:nth-child(1){background:var(--key)}
+.piece{position:absolute;left:0;width:100%;transform-style:preserve-3d;will-change:transform;
+  background-color:#fff;background-repeat:no-repeat;box-shadow:0 1px 0 rgba(0,0,0,.06),0 24px 40px -24px rgba(20,24,32,.45)}
+.piece--bar{top:0;height:5.06%;background:#efeff1;border-radius:12px 12px 0 0;display:flex;align-items:center;gap:6px;padding:0 1.6%;border-bottom:1px solid #dcdce0}
+.piece--bar i{width:9px;height:9px;border-radius:50%;background:#cfd0d4}
 .piece--bar b{margin-left:2%;font:500 10px/1 var(--mono);color:#6b6e74;background:#fff;border-radius:5px;padding:5px 10px}
 .piece--img{background-image:url(../img/brundin-home.jpg);background-size:100% 600%}
 .piece--img:last-child{border-radius:0 0 12px 12px}
-.piece.is-key{outline:2px solid var(--key);outline-offset:-2px}
 .site.is-done .piece{box-shadow:none}
-.site__shadow{position:absolute;left:4%;right:4%;bottom:-7%;height:12%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);filter:blur(10px);opacity:0;transition:opacity .6s}
+.site__shadow{position:absolute;left:5%;right:5%;bottom:-6%;height:10%;background:radial-gradient(closest-side,rgba(20,24,32,.32),transparent);filter:blur(12px);transition:opacity .6s;opacity:0}
 .site.is-done .site__shadow{opacity:1}
+.live{position:absolute;left:50%;bottom:0;transform:translate(-50%,8px);display:flex;align-items:center;gap:10px;white-space:nowrap;opacity:0;transition:opacity .5s,transform .5s}
+.live.is-on{opacity:1;transform:translate(-50%,0)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 0 4px rgba(47,179,107,.2)}
+.live a{text-underline-offset:3px}
 
-.counter{position:absolute;left:var(--pad);top:clamp(90px,14vh,140px);z-index:3}
-.counter b{display:block;font:500 12px/1 var(--mono);letter-spacing:.1em;margin-bottom:14px}
-.counter b em{font-style:normal;color:var(--ink2)}
-.steps{position:relative;height:72px;width:min(260px,40vw)}
-.step{position:absolute;inset:0;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}
-.step.is-on{opacity:1;transform:none}
-.step h3{margin:0 0 4px;font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-.step p{margin:0;font-size:13px;line-height:1.45;color:var(--ink2)}
-.bar{display:flex;gap:4px;margin-top:10px}
-.bar span{width:28px;height:3px;background:var(--line);overflow:hidden}
-.bar span i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.steps{margin-top:14px;padding-top:22px;border-top:1px solid var(--line)}
+.steps__top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.steps__top .mono:last-child{color:var(--ink-2)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tab{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);transition:color .3s}
+.tab i{display:block;height:3px;margin-top:8px;background:var(--line);overflow:hidden;border-radius:2px}
+.tab i::after{content:"";display:block;height:100%;background:var(--ink);transform:scaleX(var(--f,0));transform-origin:left}
+.tab.is-on{color:var(--ink)}
+.notes{display:grid;margin-top:14px}
+.note{grid-area:1/1;margin:0;font-size:15px;color:var(--ink-2);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.note.is-on{opacity:1;transform:none}
 
-.hero-copy{position:absolute;left:var(--pad);bottom:clamp(28px,6vh,60px);z-index:3;max-width:min(30vw,440px)}
-.hero-copy h1{margin:0;font-size:clamp(24px,2.6vw,38px);line-height:1.04;font-weight:800;font-stretch:112%;text-transform:uppercase;letter-spacing:-.005em}
-.hero-copy p{margin:14px 0 0;font-size:15px;color:var(--ink2);max-width:42ch}
-.scroll{position:absolute;right:var(--pad);bottom:clamp(28px,6vh,60px);display:flex;align-items:center;gap:10px;z-index:3}
-.scroll i{width:1px;height:42px;background:var(--line);position:relative;overflow:hidden}
-.scroll i::after{content:"";position:absolute;inset:0;background:var(--ink);animation:drip 2.4s ease-in-out infinite}
-@keyframes drip{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
-.live{position:absolute;right:var(--pad);top:clamp(90px,14vh,140px);z-index:3;display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(8px);transition:.5s}
-.live.is-on{opacity:1;transform:none}
-.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#2fb36b;box-shadow:0 0 0 4px rgba(47,179,107,.2)}
-.live a{text-decoration:underline;text-underline-offset:3px}
-
-/* 2. APPS: the stack fans out */
-#apps{height:260vh;color:#f2f2f3;background:linear-gradient(180deg,transparent 0,var(--dark2) 8vh,var(--dark) 100%)}
-#apps .stage{display:grid;grid-template-rows:auto 1fr;padding:clamp(90px,13vh,130px) var(--pad) clamp(24px,5vh,48px)}
-.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-.head h2{margin:0;font-size:clamp(30px,4.4vw,64px);line-height:1;font-weight:800;font-stretch:112%;text-transform:uppercase;max-width:15ch}
-.head p{margin:0;max-width:36ch;color:#a5a8ae;font-size:15px}
-.deck{position:relative;perspective:1600px;transform-style:preserve-3d}
-.card{position:absolute;left:50%;top:45%;width:clamp(100px,min(14.5vw,20vh),224px);transform-style:preserve-3d;will-change:transform}
-.ph{border-radius:clamp(18px,2.4vw,36px);background:#050506;padding:clamp(5px,.6vw,9px);box-shadow:0 0 0 1px #2c2e33,0 40px 70px -30px rgba(0,0,0,.8)}
-.ph img{border-radius:clamp(13px,1.9vw,28px);width:100%;aspect-ratio:520/1130;object-fit:cover}
-.card .icon{position:absolute;left:50%;top:-14%;width:30%;border-radius:22%;box-shadow:0 14px 30px -10px rgba(0,0,0,.7);transform:translate(-50%,0) scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
-.card.is-open .icon{transform:translate(-50%,-30%) scale(1)}
-.card .meta{position:absolute;left:0;right:0;top:calc(100% + 16px);text-align:center;opacity:0;transform:translateY(10px);transition:.5s .1s}
+/* 2. APPS: three phones fan out from a stack */
+#apps{height:270vh;background:var(--dark);color:var(--on-dark)}
+#apps .copy p,#launch .copy p{color:var(--on-dark-2)}
+.h2{margin:0;font-size:clamp(34px,3.8vw,58px)}
+.deck{position:absolute;inset:0;perspective:1600px;transform-style:preserve-3d}
+.card{position:absolute;left:50%;top:44%;width:clamp(120px,min(14vw,30vh),230px);transform-style:preserve-3d;will-change:transform}
+.ph{border-radius:clamp(20px,2.4vw,36px);background:#050506;padding:clamp(5px,.55vw,8px);box-shadow:0 0 0 1px #2c2e33,0 40px 70px -30px rgba(0,0,0,.85)}
+.ph img{border-radius:clamp(15px,1.9vw,28px);width:100%;aspect-ratio:520/1130;object-fit:cover}
+.card .icon{position:absolute;left:50%;top:0;width:30%;border-radius:23%;box-shadow:0 14px 30px -10px rgba(0,0,0,.7);transform:translate(-50%,-50%) scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.card.is-open .icon{transform:translate(-50%,-70%) scale(1)}
+.meta{position:absolute;left:-30%;right:-30%;top:calc(100% + 18px);text-align:center;opacity:0;transform:translateY(10px);transition:opacity .5s .1s,transform .5s .1s}
 .card.is-open .meta{opacity:1;transform:none}
-.meta h3{margin:0;font-size:clamp(13px,1.3vw,18px);font-weight:700;letter-spacing:.02em}
-.meta .mono{color:#8fe0b2;margin-top:4px;display:block;font-size:10px}
+.meta h3{margin:0;font-size:18px;font-weight:700}
+.meta .mono{display:block;margin-top:4px;font-size:11px;color:#8fe0b2}
 .meta .mono.beta{color:#ffc79b}
-.meta a{display:inline-block;margin-top:8px;font-size:12px;color:#d6d7da;text-underline-offset:3px}
-@media (max-width:700px){.meta p{display:none}.meta a{display:none}}
-.meta p{margin:6px auto 0;max-width:26ch;font-size:13px;line-height:1.4;color:#a5a8ae}
+.meta p{margin:8px auto 0;max-width:24ch;font-size:14px;line-height:1.45;color:var(--on-dark-2)}
+.meta a{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;text-underline-offset:3px}
+@media (max-width:1200px){.meta{left:-10%;right:-10%}.meta p{display:none}}
 
-/* 3. LAUNCH: the unveiling */
-#launch{height:240vh;background:#050506;color:#f2f2f3}
-#launch .stage{display:grid;place-items:center}
-.beam{position:absolute;top:-20%;width:16vw;height:150%;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 75%);filter:blur(18px);mix-blend-mode:screen;opacity:0;transform-origin:top center}
-.beam--l{left:18%;transform:rotate(24deg)}
-.beam--r{right:14%;transform:rotate(-28deg)}
-.beam--c{left:46%;width:9vw;transform:rotate(4deg)}
-.floor{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,transparent,rgba(255,255,255,.05));opacity:.8}
-.reveal{position:absolute;left:62%;top:54%;transform:translate(-50%,-50%);width:min(56vw,940px,96vh)}
-.glow{position:absolute;inset:-18% -10%;background:radial-gradient(closest-side,rgba(200,16,46,.55),transparent 70%);filter:blur(30px);opacity:0}
-.bw{position:relative;border-radius:12px;overflow:hidden;background:#111;box-shadow:0 50px 90px -40px #000}
+/* 3. LAUNCH: lights up, cover lifts off gfyr.org */
+#launch{height:250vh;background:#060607;color:var(--on-dark)}
+#launch .mono.tag{color:#ff7a8a}
+.beams{position:absolute;inset:0;pointer-events:none}
+.beam{position:absolute;top:-6%;width:30vw;height:112%;margin-left:-15vw;
+  clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.04) 70%,transparent);
+  filter:blur(14px);opacity:0;transform-origin:50% 0}
+.beam:nth-child(1){left:52%;transform:rotate(16deg)}
+.beam:nth-child(2){left:70%;transform:rotate(0)}
+.beam:nth-child(3){left:88%;transform:rotate(-16deg)}
+.reveal{position:absolute;left:50%;top:50%;width:min(100%,calc((100svh - 220px) * 1.5),880px);transform:translate(-50%,-50%)}
+.glow{position:absolute;inset:-20% -12%;background:radial-gradient(closest-side,rgba(200,16,46,.5),transparent 70%);filter:blur(30px);opacity:0}
+.bw{position:relative;border-radius:12px;overflow:hidden;background:#111;box-shadow:0 0 0 1px #222428,0 50px 90px -40px #000}
 .bw__bar{height:30px;background:#1a1b1e;display:flex;align-items:center;gap:6px;padding:0 12px}
 .bw__bar i{width:8px;height:8px;border-radius:50%;background:#3a3c41}
 .bw__bar b{margin-left:8px;font:500 10px/1 var(--mono);color:#8b8e94;background:#0e0f11;padding:5px 10px;border-radius:5px}
-.bw img{width:100%;aspect-ratio:1440/900;object-fit:cover;filter:brightness(var(--lit,.25)) saturate(var(--sat,.3))}
-.sheet{position:absolute;inset:-6% -4% -10%;border-radius:40% 46% 18% 22% / 22% 26% 12% 14%;
+.bw img{width:100%;aspect-ratio:1440/900;object-fit:cover;filter:brightness(var(--lit,.2)) saturate(var(--sat,.3))}
+/* the cover: a matte sheet with a soft sheen, lifted from its top edge */
+.cover{position:absolute;inset:-3% -2.5% -4%;border-radius:16px;transform-origin:50% 0;will-change:transform,opacity;
   background:
-    radial-gradient(90% 60% at 45% 0%,rgba(255,255,255,.22),transparent 70%),
-    linear-gradient(100deg,#25262a 0%,#4f5156 11%,#2c2d31 21%,#5d5f64 33%,#323337 46%,#56585d 59%,#2a2b2f 72%,#4b4d52 85%,#232427 100%);
-  box-shadow:inset 0 -30px 60px rgba(0,0,0,.6),0 40px 60px -20px rgba(0,0,0,.8);transform-origin:80% 0;will-change:transform}
-.launch-copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);max-width:min(28vw,400px);z-index:4}
-.launch-copy h2{margin:10px 0 12px;font-size:clamp(30px,3.4vw,52px);line-height:1;font-weight:800;font-stretch:112%;text-transform:uppercase}
-.launch-copy p{margin:0;color:#a5a8ae;font-size:15px;max-width:38ch}
-.launch-copy a{display:inline-flex;margin-top:16px;font-weight:600;font-size:14px;text-underline-offset:4px;opacity:0;transition:opacity .5s}
-.launch-copy a.is-on{opacity:1}
-.launch-copy .mono{color:#ff6b7f}
-@media (max-width:700px){.reveal{width:90vw;left:50%;top:66%}.launch-copy{right:var(--pad);top:clamp(80px,12vh,120px);transform:none;max-width:none}}
+    linear-gradient(115deg,transparent 30%,rgba(255,255,255,.12) 45%,transparent 60%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 7%,rgba(255,255,255,.035) 9%,rgba(0,0,0,.08) 12%,rgba(255,255,255,0) 14%),
+    linear-gradient(180deg,#2e3035,#1d1e22);
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08)}
+.cover::after{content:"Coming soon";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:500 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+#launch .copy .btn{opacity:0;pointer-events:none;transition:opacity .5s}
+#launch .copy .btn.is-on{opacity:1;pointer-events:auto}
 
 /* 4. SERVICES: keycaps */
-#services{padding:clamp(90px,14vh,150px) var(--pad) clamp(70px,10vh,110px);min-height:100vh}
-#services .head p{color:var(--ink2)}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,22px);margin-top:clamp(36px,6vh,64px)}
-.keycap{position:relative;display:block;text-decoration:none;border-radius:18px;padding:26px 24px 30px;min-height:260px;
-  background:linear-gradient(180deg,#fbfbfc,#e9eaec);box-shadow:0 10px 0 #a9abaf,0 22px 34px -12px rgba(0,0,0,.35);
+#services{padding:clamp(120px,16vh,170px) var(--pad) clamp(80px,12vh,130px);min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,96px);align-items:end}
+.head p{margin:0;max-width:44ch;color:var(--ink-2);font-size:18px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,1.8vw,26px);margin-top:clamp(40px,7vh,72px)}
+.keycap{position:relative;display:flex;flex-direction:column;text-decoration:none;border-radius:20px;padding:28px 28px 32px;min-height:280px;
+  background:linear-gradient(180deg,#fbfbfc,#ecedef);box-shadow:0 10px 0 #b0b2b7,0 24px 36px -14px rgba(0,0,0,.3);
   transition:transform .14s ease,box-shadow .14s ease}
-.keycap:hover{transform:translateY(-2px);box-shadow:0 12px 0 #a9abaf,0 26px 36px -12px rgba(0,0,0,.35)}
-.keycap:active{transform:translateY(8px);box-shadow:0 2px 0 #a9abaf,0 6px 12px -6px rgba(0,0,0,.35)}
-.keycap--key{background:linear-gradient(180deg,#f27445,var(--key));color:#fff;box-shadow:0 10px 0 var(--key-d),0 22px 34px -12px rgba(0,0,0,.35)}
-.keycap--key:hover{box-shadow:0 12px 0 var(--key-d),0 26px 36px -12px rgba(0,0,0,.35)}
+.keycap:hover{transform:translateY(-2px);box-shadow:0 12px 0 #b0b2b7,0 28px 38px -14px rgba(0,0,0,.3)}
+.keycap:active{transform:translateY(8px);box-shadow:0 2px 0 #b0b2b7,0 6px 12px -6px rgba(0,0,0,.3)}
+.keycap--key{background:linear-gradient(180deg,#ef8550,var(--key));color:#fff;box-shadow:0 10px 0 var(--key-d),0 24px 36px -14px rgba(0,0,0,.3)}
+.keycap--key:hover{box-shadow:0 12px 0 var(--key-d),0 28px 38px -14px rgba(0,0,0,.3)}
 .keycap--key:active{box-shadow:0 2px 0 var(--key-d)}
 .keycap .mono{opacity:.7}
-.keycap h3{margin:44px 0 10px;font-size:clamp(22px,2.2vw,30px);line-height:1.05;font-weight:800;font-stretch:112%;text-transform:uppercase}
-.keycap p{margin:0;font-size:15px;line-height:1.5;opacity:.82;max-width:30ch}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;align-items:center}
-.row .mono{margin-right:8px;color:var(--ink2)}
-.mini{padding:12px 16px;border-radius:10px;background:linear-gradient(180deg,#2a2b2f,#17181b);color:#eee;font-weight:600;font-size:13px;letter-spacing:.04em;
+.keycap h3{margin:auto 0 12px;padding-top:48px;font-size:clamp(24px,2.3vw,32px);line-height:1.02;font-weight:800;font-stretch:112%;text-transform:uppercase}
+.keycap p{margin:0;font-size:16px;line-height:1.5;opacity:.85;max-width:32ch}
+.process{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:clamp(40px,7vh,64px);padding-top:28px;border-top:1px solid var(--line)}
+.process .mono{color:var(--ink-2);margin-right:12px}
+.mini{padding:11px 16px;border-radius:10px;background:linear-gradient(180deg,#2a2b2f,#17181b);color:#eee;font-weight:600;font-size:14px;
   box-shadow:0 5px 0 #000,0 10px 16px -8px rgba(0,0,0,.5);animation:press 3.5s infinite}
-.mini:nth-child(3){animation-delay:.35s}.mini:nth-child(4){animation-delay:.7s}.mini:nth-child(5){animation-delay:1.05s}.mini:nth-child(6){animation-delay:1.4s}
-@keyframes press{0%,8%,100%{transform:none;box-shadow:0 5px 0 #000,0 10px 16px -8px rgba(0,0,0,.5)}4%{transform:translateY(4px);box-shadow:0 1px 0 #000;background:linear-gradient(180deg,#f27445,var(--key))}}
-@media (max-width:820px){.keys{grid-template-columns:1fr}.keycap{min-height:0}.keycap h3{margin-top:22px}}
+.process .mini:nth-of-type(2){animation-delay:.35s}.process .mini:nth-of-type(3){animation-delay:.7s}.process .mini:nth-of-type(4){animation-delay:1.05s}.process .mini:nth-of-type(5){animation-delay:1.4s}
+@keyframes press{0%,8%,100%{transform:none;box-shadow:0 5px 0 #000,0 10px 16px -8px rgba(0,0,0,.5)}4%{transform:translateY(4px);box-shadow:0 1px 0 #000;background:linear-gradient(180deg,#ef8550,var(--key))}}
 
 /* 5. CONTACT */
-footer{background:var(--dark);color:#f2f2f3;padding:clamp(90px,16vh,170px) var(--pad) 34px;min-height:100vh;display:flex;flex-direction:column}
-footer h2{margin:0;font-size:clamp(44px,9vw,150px);line-height:.92;font-weight:800;font-stretch:118%;text-transform:uppercase;letter-spacing:-.01em}
-footer h2 span{display:block;color:transparent;-webkit-text-stroke:1.5px #f2f2f3}
-.send{display:inline-flex;align-items:center;gap:12px;margin-top:40px;padding:18px 26px;border-radius:14px;background:linear-gradient(180deg,#f27445,var(--key));color:#fff;
-  font-weight:700;text-decoration:none;font-size:17px;box-shadow:0 8px 0 var(--key-d);transition:transform .12s,box-shadow .12s;align-self:flex-start}
-.send:hover{transform:translateY(-2px);box-shadow:0 10px 0 var(--key-d)}
-.send:active{transform:translateY(7px);box-shadow:0 1px 0 var(--key-d)}
-.foot{margin-top:auto;padding-top:70px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#8b8e94;font-size:13px;border-top:1px solid #222327}
-.foot a{color:#c9cacd}
-.foot div{padding-top:18px}
+footer{background:var(--dark);color:var(--on-dark);padding:clamp(130px,18vh,190px) var(--pad) 36px;min-height:100vh;display:flex;flex-direction:column}
+footer h2{margin:0;font-size:clamp(48px,9vw,150px);line-height:.92;font-stretch:118%}
+footer h2 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--on-dark)}
+footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:44px}
+footer .btn{height:58px;padding:0 28px;font-size:17px}
+footer .row span{color:var(--on-dark-2);font-size:15px}
+.foot{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;color:var(--on-dark-2);font-size:14px;border-top:1px solid var(--line-dark)}
+.foot a{color:var(--on-dark)}
 
-@media (max-width:700px){
-  .site{width:90vw;top:44%;left:50%}
-  .hero-copy{max-width:none;right:var(--pad)}
-  .hero-copy h1{font-size:25px}
-  .hero-copy p{font-size:14px}
-  .scroll{display:none}
-  .live{top:calc(44% + 30vw + 14px);left:var(--pad);right:auto}
+/* tablet and phone: copy on top, the object below */
+@media (max-width:900px){
+  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);row-gap:20px;padding-top:92px;align-items:stretch}
+  .copy{gap:16px;max-width:620px}
+  .copy p{font-size:16px}
+  #build h1{font-size:clamp(28px,6.4vw,46px)}
+  .h2{font-size:clamp(30px,6.4vw,46px)}
+  .site,.reveal{width:min(100%,calc((100svh - 470px) * 1.52),720px)}
+  .steps{margin-top:4px;padding-top:16px}
+  .beam{width:60vw;margin-left:-30vw}
+  .beam:nth-child(1){left:20%}.beam:nth-child(2){left:50%}.beam:nth-child(3){left:80%}
+  .head{grid-template-columns:minmax(0,1fr);row-gap:16px}
+  .keys{grid-template-columns:minmax(0,1fr)}
+  .keycap{min-height:0}
+  .keycap h3{padding-top:28px}
+}
+@media (max-width:600px){
+  #build .copy p{display:none}
+  .actions .btn--plain{display:none}
+  .card{width:min(27vw,24svh)}
+  .meta{left:-15%;right:-15%}
+  .meta p,.meta a{display:none}
+  .meta h3{font-size:14px}
+  .meta .mono{font-size:10px}
+  .tab{font-size:11px;letter-spacing:.02em}
+  .nav .btn{display:none}
 }
 @media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
   #build,#apps,#launch{height:auto}
   .stage{position:relative;height:auto;min-height:100vh}
-  .mini,.scroll i::after{animation:none}
+  .object{min-height:60vh}
+  .mini{animation:none}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-  <a class="brand" href="#build" aria-label="Bluestem Software home"><span>BLUESTEM</span><span>/</span><span></span><span>SOFTWARE</span></a>
-  <nav class="links" aria-label="Primary"><a href="#apps">Apps</a><a href="#launch">Work</a><a href="#services">Services</a></nav>
-  <a class="cta" href="#contact">Start a project</a>
+<header class="nav" data-nav>
+  <a class="brand" href="#build" aria-label="Bluestem Software home"><img src="../img/logo.svg" alt="" width="30" height="30"><span>Bluestem Software</span></a>
+  <nav class="links" aria-label="Primary"><a href="#apps">Apps</a><a href="#launch">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  <a class="btn btn--key" href="#contact">Start a project</a>
 </header>
 
 <main id="main">
-  <!-- 1. The Brundin Builders site, in pieces, assembling on scroll -->
-  <section id="build" class="pin" data-pin="build" aria-label="How a website comes together">
+  <!-- 1. The Brundin Builders site, in layers, settling together on scroll -->
+  <section id="build" class="pin" data-pin data-tone="light" aria-label="How a website comes together">
     <div class="stage">
-      <div class="counter">
-        <b><span data-num>001</span> <em>/ 004</em></b>
-        <div class="steps">
-          <div class="step is-on"><h3>Discuss</h3><p>We talk through what your business needs the site to do.</p></div>
-          <div class="step"><h3>Design</h3><p>Pages laid out for phones first, then for bigger screens.</p></div>
-          <div class="step"><h3>Build</h3><p>Fast, hand-built pages with your own photos and words.</p></div>
-          <div class="step"><h3>Launch</h3><p>It goes live, and we keep it hosted and current.</p></div>
+      <div class="copy">
+        <span class="mono">Park River, North Dakota</span>
+        <h1 class="display">Websites and iPhone apps, <em>built piece by piece.</em></h1>
+        <p>Bluestem Software is a small studio that designs, builds and runs sites and apps for local businesses. This is the Brundin Builders site, coming together.</p>
+        <div class="actions">
+          <a class="btn btn--key" href="#contact">Start a project <span aria-hidden="true">→</span></a>
+          <a class="btn btn--plain" href="#apps">See our apps <span aria-hidden="true">→</span></a>
         </div>
-        <div class="bar"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
-      </div>
-      <div class="live mono">Live at&nbsp;<a href="https://brundinbuilders.com" target="_blank" rel="noopener">brundinbuilders.com</a></div>
-
-      <div class="scene" aria-hidden="true">
-        <div class="site" data-site>
-          <div class="site__in">
-            <div class="piece piece--bar"><i></i><i></i><i></i><b>brundinbuilders.com</b></div>
-            <div class="piece piece--img"></div>
-            <div class="piece piece--img is-key"></div>
-            <div class="piece piece--img"></div>
-            <div class="piece piece--img"></div>
-            <div class="piece piece--img is-key"></div>
-            <div class="piece piece--img"></div>
+        <div class="steps" aria-hidden="true">
+          <div class="steps__top"><span class="mono">How it comes together</span><span class="mono"><span data-num>01</span> / 04</span></div>
+          <div class="tabs">
+            <div class="tab is-on">Discuss<i></i></div><div class="tab">Design<i></i></div><div class="tab">Build<i></i></div><div class="tab">Launch<i></i></div>
           </div>
-          <div class="site__shadow"></div>
+          <div class="notes">
+            <p class="note is-on">We talk through what your business needs the site to do.</p>
+            <p class="note">Pages laid out for phones first, then for bigger screens.</p>
+            <p class="note">Fast, hand-built pages with your own photos and words.</p>
+            <p class="note">It goes live, and we keep it hosted and current.</p>
+          </div>
         </div>
       </div>
-
-      <div class="hero-copy">
-        <h1>Websites and iPhone apps, built piece by piece in North Dakota.</h1>
-        <p>Bluestem Software is a small studio in Park River. We built the Brundin Builders site you see coming together here.</p>
-      </div>
-      <div class="scroll mono">Scroll <i></i></div>
-    </div>
-  </section>
-
-  <!-- 2. Our three apps, stacked like keys, fanning out -->
-  <section id="apps" class="pin" data-pin="apps">
-    <div class="stage">
-      <div class="head">
-        <h2>Three iPhone apps we make ourselves.</h2>
-        <p>Each one does a single thing well, loads fast and respects your data. Client work gets the same care.</p>
-      </div>
-      <div class="deck">
-        <article class="card" data-card>
-          <img class="icon" src="../img/icon-rust-strength.png" alt="" width="360" height="360">
-          <div class="ph"><img src="../img/rs-suggestion.jpg" alt="Rust Strength suggesting 230 pounds for the next set" width="520" height="1127"></div>
-          <div class="meta"><h3>Rust Strength</h3><span class="mono">Available now</span><p>Tells you what weight to put on the bar for your next set.</p><a href="https://apps.apple.com/us/app/rust-strength/id6811736131" target="_blank" rel="noopener">App Store ↗</a></div>
-        </article>
-        <article class="card" data-card>
-          <img class="icon" src="../img/icon-shelfsmith.png" alt="" width="360" height="360">
-          <div class="ph"><img src="../img/ss-cook.jpg" alt="Shelfsmith showing recipes you can cook tonight" width="520" height="1130"></div>
-          <div class="meta"><h3>Shelfsmith</h3><span class="mono beta">Open beta</span><p>Scan a grocery receipt and see what you can cook tonight.</p><a href="https://testflight.apple.com/join/tEdnNdDY" target="_blank" rel="noopener">TestFlight ↗</a></div>
-        </article>
-        <article class="card" data-card>
-          <img class="icon" src="../img/icon-orbit-arena.png" alt="" width="360" height="360">
-          <div class="ph"><img src="../img/oa-race.jpg" alt="Orbit Arena country marble race" width="520" height="1130"></div>
-          <div class="meta"><h3>Orbit Arena</h3><span class="mono">Available now</span><p>Physics sims you can play, where every bounce plays a note.</p><a href="https://apps.apple.com/us/app/id6828600863" target="_blank" rel="noopener">App Store ↗</a></div>
-        </article>
+      <div class="object">
+        <div class="scene" aria-hidden="true">
+          <div class="site" data-site>
+            <div class="site__in">
+              <div class="piece piece--bar"><i></i><i></i><i></i><b>brundinbuilders.com</b></div>
+              <div class="piece piece--img"></div>
+              <div class="piece piece--img"></div>
+              <div class="piece piece--img"></div>
+              <div class="piece piece--img"></div>
+              <div class="piece piece--img"></div>
+              <div class="piece piece--img"></div>
+            </div>
+            <div class="site__shadow"></div>
+          </div>
+        </div>
+        <div class="live mono">Live at&nbsp;<a href="https://brundinbuilders.com" target="_blank" rel="noopener">brundinbuilders.com</a></div>
       </div>
     </div>
   </section>
 
-  <!-- 3. GFYR site under a cover, lights come up, cover pulls away -->
-  <section id="launch" class="pin" data-pin="launch">
+  <!-- 2. Our three apps, stacked, fanning out -->
+  <section id="apps" class="pin" data-pin data-tone="dark">
     <div class="stage">
-      <i class="beam beam--l"></i><i class="beam beam--c"></i><i class="beam beam--r"></i><i class="floor"></i>
-      <div class="launch-copy">
-        <span class="mono">Client launch</span>
-        <h2>Unveiling gfyr.org</h2>
+      <div class="copy">
+        <span class="mono">Our own apps</span>
+        <h2 class="display h2">Three iPhone apps we make ourselves.</h2>
+        <p>Each one does a single job well, loads fast and keeps your data private. Client work gets the same care.</p>
+      </div>
+      <div class="object">
+        <div class="deck">
+          <article class="card" data-card>
+            <img class="icon" src="../img/icon-rust-strength.png" alt="" width="360" height="360">
+            <div class="ph"><img src="../img/rs-suggestion.jpg" alt="Rust Strength suggesting 230 pounds for the next set" width="520" height="1127"></div>
+            <div class="meta"><h3>Rust Strength</h3><span class="mono">On the App Store</span><p>Tells you what weight to put on the bar for your next set.</p><a href="https://apps.apple.com/us/app/rust-strength/id6811736131" target="_blank" rel="noopener">Get the app ↗</a></div>
+          </article>
+          <article class="card" data-card>
+            <img class="icon" src="../img/icon-shelfsmith.png" alt="" width="360" height="360">
+            <div class="ph"><img src="../img/ss-cook.jpg" alt="Shelfsmith showing recipes you can cook tonight" width="520" height="1130"></div>
+            <div class="meta"><h3>Shelfsmith</h3><span class="mono beta">Open beta</span><p>Scan a grocery receipt and see what you can cook tonight.</p><a href="https://testflight.apple.com/join/tEdnNdDY" target="_blank" rel="noopener">Join the beta ↗</a></div>
+          </article>
+          <article class="card" data-card>
+            <img class="icon" src="../img/icon-orbit-arena.png" alt="" width="360" height="360">
+            <div class="ph"><img src="../img/oa-race.jpg" alt="Orbit Arena country marble race" width="520" height="1130"></div>
+            <div class="meta"><h3>Orbit Arena</h3><span class="mono">On the App Store</span><p>Physics sims you can play, where every bounce plays a note.</p><a href="https://apps.apple.com/us/app/id6828600863" target="_blank" rel="noopener">Get the app ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. GFYR site under a cover; lights come up, the cover lifts away -->
+  <section id="launch" class="pin" data-pin data-tone="dark">
+    <div class="stage">
+      <div class="beams" aria-hidden="true"><i class="beam"></i><i class="beam"></i><i class="beam"></i></div>
+      <div class="copy">
+        <span class="mono tag">Client launch</span>
+        <h2 class="display h2">Unveiling gfyr.org</h2>
         <p>A multi-page site for Grand Forks Young Republicans, with events, a merch store, and membership and donation links.</p>
-        <a href="https://gfyr.org" target="_blank" rel="noopener" data-visit>Visit gfyr.org ↗</a>
+        <div class="actions"><a class="btn btn--key" href="https://gfyr.org" target="_blank" rel="noopener" data-visit>Visit gfyr.org <span aria-hidden="true">↗</span></a></div>
       </div>
-      <div class="reveal" data-reveal>
-        <div class="glow"></div>
-        <div class="bw"><div class="bw__bar"><i></i><i></i><i></i><b>gfyr.org</b></div><img src="../img/gfyr-home.jpg" alt="Grand Forks Young Republicans home page: The future is ours" width="1440" height="900"></div>
-        <div class="sheet" aria-hidden="true"></div>
+      <div class="object">
+        <div class="reveal" data-reveal>
+          <div class="glow"></div>
+          <div class="bw"><div class="bw__bar"><i></i><i></i><i></i><b>gfyr.org</b></div><img src="../img/gfyr-home.jpg" alt="Grand Forks Young Republicans home page: The future is ours" width="1440" height="900"></div>
+          <div class="cover" aria-hidden="true"></div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- 4. Services as keycaps that press -->
-  <section id="services">
+  <section id="services" data-tone="light">
     <div class="head">
-      <h2>Built to order, kept running.</h2>
+      <h2 class="display h2">Built to order, kept running.</h2>
       <p>If you need a website or an iPhone app for your business, club or idea, we design it, build it and look after it.</p>
     </div>
     <div class="keys">
       <a class="keycap keycap--key" href="#contact"><span class="mono">01</span><h3>Websites</h3><p>Clean, fast, mobile-friendly sites, from a one-pager to a multi-page site with forms, events or a store.</p></a>
-      <a class="keycap" href="#contact"><span class="mono">02</span><h3>iPhone apps</h3><p>Custom iPhone apps from the developer behind Rust Strength, Shelfsmith and Orbit Arena. From idea to App Store.</p></a>
+      <a class="keycap" href="#contact"><span class="mono">02</span><h3>iPhone apps</h3><p>Custom iPhone apps from the developer behind Rust Strength, Shelfsmith and Orbit Arena, from idea to App Store.</p></a>
       <a class="keycap" href="#contact"><span class="mono">03</span><h3>Care and updates</h3><p>Hosting, edits and fixes after launch, so your site never goes stale.</p></a>
     </div>
-    <div class="row"><span class="mono">How it goes</span><span class="mini">Discuss</span><span class="mini">Design</span><span class="mini">Build</span><span class="mini">Launch</span><span class="mini">Care</span></div>
+    <div class="process" aria-label="How a project goes"><span class="mono">How a project goes</span><span class="mini">Discuss</span><span class="mini">Design</span><span class="mini">Build</span><span class="mini">Launch</span><span class="mini">Care</span></div>
   </section>
 </main>
 
-<footer id="contact">
-  <h2>Have something<span>to build?</span></h2>
-  <a class="send" href="mailto:rhett@bluestemsoftware.com">Email Bluestem Software <span aria-hidden="true">→</span></a>
+<footer id="contact" data-tone="dark">
+  <h2 class="display">Have something<span>to build?</span></h2>
+  <div class="row">
+    <a class="btn btn--key" href="mailto:rhett@bluestemsoftware.com">Email Bluestem Software <span aria-hidden="true">→</span></a>
+    <span>rhett@bluestemsoftware.com</span>
+  </div>
   <div class="foot">
     <div>Bluestem Software LLC · 6th Street West, Park River, North Dakota</div>
     <div><a href="https://crm.bluestemsoftware.com">Team login</a> · © 2026 Bluestem Software LLC</div>
@@ -318,52 +362,54 @@ footer h2 span{display:block;color:transparent;-webkit-text-stroke:1.5px #f2f2f3
     return h <= 0 ? 1 : clamp(-r.top / h);
   };
 
-  /* 1. exploded site */
+  /* nav colour follows the section under it */
+  const nav = document.querySelector('[data-nav]');
+  const toned = [...document.querySelectorAll('[data-tone]')];
+  function paintNav() {
+    const under = toned.find(s => { const r = s.getBoundingClientRect(); return r.top <= 34 && r.bottom > 34; });
+    nav.classList.toggle('is-dark', !!under && under.dataset.tone === 'dark');
+  }
+
+  /* 1. the site in layers: an exploded view, like the keyboard in the reel */
   const build = document.getElementById('build');
   const site = document.querySelector('[data-site]');
   const pieces = [...site.querySelectorAll('.piece')];
-  const steps = [...build.querySelectorAll('.step')];
-  const bars = [...build.querySelectorAll('.bar i')];
+  const tabs = [...build.querySelectorAll('.tab')];
+  const notes = [...build.querySelectorAll('.note')];
   const num = build.querySelector('[data-num]');
   const live = build.querySelector('.live');
-  // stack the strips: bar is 5.06% tall, six image strips share the rest
   let top = 5.06; const strip = (100 - 5.06) / 6;
   pieces.slice(1).forEach((p, i) => {
     p.style.top = top + '%'; p.style.height = strip + 0.05 + '%'; top += strip;
     p.style.backgroundPosition = `0 ${i * 20}%`;
   });
-  // where each piece floats when the site is apart (x, y, z in units of site width / 1000)
-  const X = [
-    [-30, -170, 150, 16, -10, -5], [60, -95, 240, -8, 14, 4], [-90, -25, 80, 12, -18, -3],
-    [120, 40, 280, -14, 9, 6], [-130, 100, 160, 18, 16, -7], [50, 170, 330, -10, -12, 5], [-25, 235, 110, 14, 10, -4]
-  ];
+  // apart: each layer lifted on its own level, nudged sideways a little, no spinning
+  const N = pieces.length;
+  const apart = pieces.map((_, i) => ({ z: (N - 1 - i) * 80 - 200, x: [0, -26, 18, -12, 24, -18, 10][i], y: (i - 3) * 18, rz: [0, -1.5, 1, -.5, 1.5, -1, .5][i] }));
   let entered = reduce ? 1 : 0;
   const t0 = performance.now();
-  const enterTick = now => { entered = ease(clamp((now - t0) / 1400)); if (entered < 1) requestAnimationFrame(enterTick); paint(); };
+  const enterTick = now => { entered = ease(clamp((now - t0) / 1300)); if (entered < 1) requestAnimationFrame(enterTick); paint(); };
 
   function paintBuild() {
     const p = reduce ? 1 : progress(build);
     const u = site.offsetWidth / 1000;
-    const g = ease(span(p, 0, .9));
-    // the whole object comes in on a diagonal, like the keyboard in the reel
+    const g = ease(span(p, 0, .88));
     const lift = 1 - entered;
-    site.style.transform = `translate(-50%,-50%) translate3d(${-4 * (1 - g)}%, ${-8 * (1 - g) + lift * 30}%, ${-lift * 900}px)
-      scale(${lerp(.74, 1, g)}) rotateX(${lerp(30, 0, g)}deg) rotateY(${lerp(-16, 0, g)}deg) rotateZ(${lerp(-11, 0, g)}deg)`;
-    site.style.opacity = .2 + .8 * entered;
+    site.style.transform = `translate(-50%,-50%) translate3d(0, ${lift * 6}%, ${-lift * 500}px)
+      scale(${lerp(.82, 1, g)}) rotateX(${lerp(52, 0, g)}deg) rotateZ(${lerp(-24, 0, g)}deg)`;
+    site.style.opacity = entered;
     pieces.forEach((el, i) => {
-      const k = ease(span(p * 1.15, i * .07, i * .07 + .62));
-      const [x, y, z, rx, ry, rz] = X[i].map(v => v * (1 - k));
-      el.style.transform = `translate3d(${x * u}px,${y * u}px,${z * u}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;
-      el.style.filter = `brightness(${.82 + .18 * k})`;
+      const k = ease(span(p, .04 + i * .06, .5 + i * .06));
+      const a = apart[i], q = 1 - k;
+      el.style.transform = `translate3d(${a.x * u * q}px,${a.y * u * q}px,${a.z * u * q}px) rotateZ(${a.rz * q}deg)`;
     });
-    const done = p > .93;
+    const done = p > .9;
     site.classList.toggle('is-done', done);
-    pieces.forEach(el => el.classList.toggle('is-key', !done && el.classList.contains('piece--img') && [2, 5].includes(pieces.indexOf(el))));
-    const s = Math.min(3, Math.floor(p * 4.2));
-    steps.forEach((el, i) => el.classList.toggle('is-on', i === s));
-    bars.forEach((el, i) => el.style.transform = `scaleX(${clamp(p * 4.2 - i)})`);
-    num.textContent = String(s + 1).padStart(3, '0');
     live.classList.toggle('is-on', done);
+    const s = Math.min(3, Math.floor(p * 4.1));
+    tabs.forEach((el, i) => { el.classList.toggle('is-on', i === s); el.style.setProperty('--f', clamp(p * 4.1 - i).toFixed(3)); });
+    notes.forEach((el, i) => el.classList.toggle('is-on', i === s));
+    num.textContent = String(s + 1).padStart(2, '0');
   }
 
   /* 2. app deck */
@@ -371,44 +417,40 @@ footer h2 span{display:block;color:transparent;-webkit-text-stroke:1.5px #f2f2f3
   const cards = [...apps.querySelectorAll('[data-card]')];
   function paintApps() {
     const p = reduce ? 1 : progress(apps);
-    const narrow = innerWidth < 700;
-    const gap = cards[0].offsetWidth * (narrow ? 1.12 : 1.55);
+    // spread the phones as far as the column allows, never past its edges
+    const w = cards[0].offsetWidth, room = cards[0].parentElement.offsetWidth;
+    const gap = Math.min(w * 1.4, (room - w) / 2 - 8);
     cards.forEach((el, i) => {
-      const k = ease(span(p, .08 + i * .06, .62 + i * .06));
+      const k = ease(span(p, .06 + i * .07, .58 + i * .07));
       const off = i - 1;
-      const x = lerp(off * 18, off * gap, k), z = lerp(-i * 70, 0, k);
-      el.style.transform = `translate(-50%,-50%) translate3d(${x}px,${lerp(40, 0, k)}px,${z}px)
-        rotateX(${lerp(58, 0, k)}deg) rotateY(${lerp(-34, 0, k)}deg) rotateZ(${lerp(-28 + i * 6, 0, k)}deg)`;
-      el.classList.toggle('is-open', k > .92);
+      el.style.transform = `translate(-50%,-50%) translate3d(${lerp(off * 14, off * gap, k)}px,${lerp(30, 0, k)}px,${lerp(-i * 60, 0, k)}px)
+        rotateX(${lerp(50, 0, k)}deg) rotateZ(${lerp(-24 + i * 6, 0, k)}deg)`;
+      el.classList.toggle('is-open', k > .9);
     });
   }
 
-  /* 3. launch reveal */
+  /* 3. launch: beams come on one by one, the cover lifts from its top edge */
   const launch = document.getElementById('launch');
   const beams = [...launch.querySelectorAll('.beam')];
-  const sheet = launch.querySelector('.sheet');
+  const cover = launch.querySelector('.cover');
   const glow = launch.querySelector('.glow');
   const shot = launch.querySelector('.bw img');
   const visit = launch.querySelector('[data-visit]');
   function paintLaunch() {
     const p = reduce ? 1 : progress(launch);
-    beams.forEach((b, i) => {
-      const on = span(p, .05 + i * .08, .14 + i * .08);
-      const flick = on > 0 && on < 1 ? (Math.sin(p * 400 + i) > 0 ? 1 : .3) : 1;
-      b.style.opacity = (on * flick * .9).toFixed(3);
-    });
-    const k = ease(span(p, .32, .82));
-    sheet.style.transform = `translate(${k * 60}%, ${-k * 130}%) rotate(${k * 24}deg) skewX(${-k * 14}deg) scale(${1 - k * .2})`;
-    sheet.style.opacity = 1 - span(p, .7, .86);
-    const lit = span(p, .55, .95);
-    shot.style.setProperty('--lit', (.25 + .75 * lit).toFixed(3));
+    beams.forEach((b, i) => b.style.opacity = (span(p, .04 + i * .09, .16 + i * .09) * .9).toFixed(3));
+    const k = ease(span(p, .34, .78));
+    cover.style.transform = `perspective(1400px) translateY(${-k * 70}%) rotateX(${k * 62}deg) scale(${1 - k * .12})`;
+    cover.style.opacity = (1 - span(p, .62, .8)).toFixed(3);
+    const lit = span(p, .5, .9);
+    shot.style.setProperty('--lit', (.2 + .8 * lit).toFixed(3));
     shot.style.setProperty('--sat', (.3 + .7 * lit).toFixed(3));
     glow.style.opacity = lit.toFixed(3);
     visit.classList.toggle('is-on', lit > .8);
   }
 
   let ticking = false;
-  function paint() { paintBuild(); paintApps(); paintLaunch(); ticking = false; }
+  function paint() { paintNav(); paintBuild(); paintApps(); paintLaunch(); ticking = false; }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
   addEventListener('resize', paint);
   paint();
