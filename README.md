@@ -1,6 +1,6 @@
 # Bluestem Software website
 
-Static site (no build step). Files: index.html, styles.css, favicon.svg.
+Static site (no build step). Homepage files: index.html, styles.css, home.js (roots, app rows, nav) and prairie.js (the canvas prairie scene), plus favicon.svg and assets/.
 
 ## Before publishing, edit index.html
 - Email: rhett@bluestemsoftware.com (swap in whatever domain you buy)
