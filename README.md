@@ -2,6 +2,9 @@
 
 Static site (no build step). Homepage files: index.html, styles.css, home.js (roots, app rows, nav) and prairie.js (the canvas prairie scene), plus favicon.svg and assets/.
 
+## Contact form
+The form in the contact section posts to Formspree (the address is the form's `action` in index.html). Messages arrive in that Formspree account. home.js sends it without leaving the page and shows the thank-you; with JavaScript off the form posts the normal way.
+
 ## When you change styles.css, home.js or prairie.js
 Raise that file's `?v=` number in index.html (for example `styles.css?v=2` to `styles.css?v=3`). Browsers keep these files for about 10 minutes, so without a new number a returning visitor can get the new page with the old stylesheet and see a broken mix of both.
 
