@@ -166,4 +166,60 @@
     head.addEventListener('mouseenter', function () { show(i); });
     head.addEventListener('mouseleave', function () { show(current); });
   });
+
+  /* contact form: sends to Formspree without leaving the page. Without JavaScript the form posts the normal way. */
+  var form = document.getElementById('contact-form');
+  if (form && window.fetch && window.FormData) {
+    var send = document.getElementById('f-send'), status = document.getElementById('f-status'), done = document.getElementById('contact-sent');
+    var sendLabel = send.innerHTML, busy = false, mailUs = 'email rhett@bluestemsoftware.com.';
+    var checks = {
+      name: function (v) { return v ? '' : 'Enter your name.'; },
+      email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Enter an email address, like name@example.com.'; },
+      message: function (v) { return v ? '' : 'Tell us a little about what you need.'; }
+    };
+    var names = Object.keys(checks);
+    form.noValidate = true;                      /* errors are shown next to each field instead of in browser bubbles */
+
+    function mark(name, msg) {
+      var input = form.elements[name], err = document.getElementById('e-' + name);
+      if (msg) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', 'e-' + name); }
+      else { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); }
+      err.textContent = msg; err.hidden = !msg;
+      return !msg;
+    }
+    function check(name) { return mark(name, checks[name](form.elements[name].value.trim())); }
+    function focusFirstError() { var bad = form.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); return !bad; }
+    function setBusy(on) { busy = on; send.disabled = on; send.innerHTML = on ? 'Sending\u2026' : sendLabel; }
+    function fail(msg) { setBusy(false); status.textContent = msg; }
+
+    names.forEach(function (name) {
+      form.elements[name].addEventListener('input', function () { if (this.getAttribute('aria-invalid')) check(name); });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+      status.textContent = '';
+      names.forEach(check);
+      if (!focusFirstError()) return;
+      setBusy(true);
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, signal: ctl ? ctl.signal : undefined })
+        .then(function (res) {
+          clearTimeout(timer);
+          if (res.ok) { setBusy(false); form.reset(); form.hidden = true; done.hidden = false; done.focus(); return; }
+          return res.text().then(function (body) {
+            var data = {}, fieldError = false;
+            try { data = JSON.parse(body); } catch (err) {}
+            (data.errors || []).forEach(function (er) { if (checks[er.field]) { fieldError = true; mark(er.field, checks[er.field]('')); } });
+            if (fieldError) { setBusy(false); focusFirstError(); }
+            else if (/captcha/i.test(body)) form.submit();       /* Formspree wants its own check page: hand the form over to it */
+            else if (res.status === 429) fail('Too many messages came in at once. Wait a minute and try again, or ' + mailUs);
+            else fail('That did not send. Try again, or ' + mailUs);
+          });
+        })
+        .catch(function () { clearTimeout(timer); fail('That did not send. Check your connection and try again, or ' + mailUs); });
+    });
+  }
 })();
