@@ -2,6 +2,12 @@
 
 Static site (no build step). Homepage files: index.html, styles.css, home.js (roots, app rows, nav) and prairie.js (the canvas prairie scene), plus favicon.svg and assets/.
 
+## Prices and search
+- The service prices appear in three places in index.html, and all three must match: the Services section, the `description` meta tag, and the business data block (`application/ld+json`) in the head.
+- The business data block also lists the address and the towns served. Keep it in step with what the page says.
+- robots.txt and sitemap.xml tell search engines what to read. Add a new page to sitemap.xml when you publish one.
+- assets/share.jpg is the picture shown when the site is linked in a text or on social media.
+
 ## Contact form
 The form in the contact section posts to Formspree (the address is the form's `action` in index.html). Messages arrive in that Formspree account. home.js sends it without leaving the page and shows the thank-you; with JavaScript off the form posts the normal way.
 
