@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..700;1,9..144,600..700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
   <!-- The ?v= numbers keep a browser from pairing this page with an older cached copy of a file. Raise them when the file changes. -->
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <!-- Business details for search engines. The prices here must match the Services section and the description above. -->
   <script type="application/ld+json">
 {
@@ -113,6 +113,7 @@
       "itemOffered": {
        "@type": "Service",
        "name": "Website design and build",
+       "url": "https://bluestemsoftware.com/websites/",
        "serviceType": "Website design",
        "provider": {
         "@id": "https://bluestemsoftware.com/#business"
@@ -143,6 +144,7 @@
       "itemOffered": {
        "@type": "Service",
        "name": "Custom CRM build",
+       "url": "https://bluestemsoftware.com/crm/",
        "serviceType": "Custom CRM software",
        "provider": {
         "@id": "https://bluestemsoftware.com/#business"
@@ -173,6 +175,7 @@
       "itemOffered": {
        "@type": "Service",
        "name": "Custom mobile app for iPhone and Android",
+       "url": "https://bluestemsoftware.com/apps/",
        "serviceType": "Mobile app development",
        "provider": {
         "@id": "https://bluestemsoftware.com/#business"
@@ -192,7 +195,7 @@
     <div class="wrap">
       <a class="brand" href="#top" aria-label="Bluestem Software home"><img src="favicon.svg" alt="" width="42" height="42"><span translate="no">Bluestem Software</span></a>
       <nav class="links" aria-label="Primary">
-        <a href="#apps">Apps</a><a href="#work">Work</a><a href="#services">Services</a>
+        <a href="/websites/">Websites</a><a href="/crm/">CRM</a><a href="/apps/">Apps</a><a href="/work/">Work</a>
         <a class="btn sm" href="#contact">Start a project <span class="ar" aria-hidden="true">&#8599;</span></a>
       </nav>
     </div>
@@ -222,7 +225,7 @@
           <div class="rail" aria-hidden="true"></div>
           <div class="content">
             <h2>Three apps <em>of our own.</em></h2>
-            <p class="intro">Each one does a single thing well, loads fast, works offline where it can, and respects your data.</p>
+            <p class="intro">Each one does a single thing well, loads fast, works offline where it can, and respects your data. <a class="link" href="/apps/">We build apps for clients too</a></p>
             <div class="apps-2col">
               <div class="acc" id="acc">
                 <div class="row open">
@@ -264,15 +267,16 @@
             <h2>Sites we built for <em>real people.</em></h2>
             <p class="intro">The same care we put into our own apps goes into client websites: fast, readable on any screen, and easy for you to keep current.</p>
             <div class="cases">
-              <a class="case" href="https://brundinbuilders.com">
+              <a class="case" href="/work/brundin-builders/">
                 <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>brundinbuilders.com</span></div><div class="shot"><img loading="lazy" decoding="async" src="assets/brundin-desktop.jpg" alt="Brundin Builders website: Quality construction and renovation, built to last" width="1280" height="860"></div></div>
                 <div><h3>Brundin Builders <span class="ar" aria-hidden="true">&#8599;</span></h3><p>Home builder and remodeler in Grand Forks. A site that leads with their work and makes a free estimate one tap away.</p></div>
               </a>
-              <a class="case" href="https://gfyr.org">
+              <a class="case" href="/work/grand-forks-young-republicans/">
                 <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>gfyr.org</span></div><div class="shot"><img loading="lazy" decoding="async" src="assets/gfyr-desktop.jpg" alt="Grand Forks Young Republicans website" width="1280" height="800"></div></div>
                 <div><h3>Grand Forks Young Republicans <span class="ar" aria-hidden="true">&#8599;</span></h3><p>A multi-page site for a local organization, with events, a merch store, and membership and donation links.</p></div>
               </a>
             </div>
+            <p class="more"><a class="link" href="/work/">See all our work <span class="ar" aria-hidden="true">&#8599;</span></a></p>
           </div>
         </div>
       </section>
@@ -285,17 +289,17 @@
             <p class="intro">Websites, mobile apps and custom CRMs for businesses in Grand&nbsp;Forks, Park&nbsp;River, Grafton and across North&nbsp;Dakota. Each has a starting price to build, then a monthly fee that keeps it running.</p>
             <div class="svc">
               <div>
-                <h3>Website build</h3>
+                <h3><a href="/websites/">Website build</a></h3>
                 <p>A clean, fast, mobile-friendly website for your business, from a one-pager to a multi-page site with forms, events or a store.</p>
                 <p class="price"><span>from <span class="amt">$199</span> to build,</span> <span>then $19/month</span></p>
               </div>
               <div>
-                <h3>Custom CRM</h3>
+                <h3><a href="/crm/">Custom CRM</a></h3>
                 <p>One place for your leads, customers and follow-ups, built around how your business already works. We run our own sales on one we built.</p>
                 <p class="price"><span>from <span class="amt">$299</span> to build,</span> <span>then $29/month</span></p>
               </div>
               <div>
-                <h3>Custom mobile app</h3>
+                <h3><a href="/apps/">Custom mobile app</a></h3>
                 <p>An app for iPhone and Android, from the developer behind Rust&nbsp;Strength, Shelfsmith and Orbit&nbsp;Arena. From idea to the App&nbsp;Store and Google&nbsp;Play.</p>
                 <p class="price"><span>from <span class="amt">$999</span> to build,</span> <span>then $99/month</span></p>
               </div>
@@ -356,6 +360,7 @@
       <footer class="foot" id="foot">
         <div class="wrap">
           <div><p><strong>Bluestem Software LLC</strong></p><p>308 6th St W, Park River, ND&nbsp;58270</p><p><a href="https://crm.bluestemsoftware.com" rel="nofollow">Team login</a></p></div>
+          <nav class="foot-links" aria-label="Footer"><a href="/websites/">Websites</a><a href="/crm/">Custom CRM</a><a href="/apps/">Mobile apps</a><a href="/work/">Our work</a></nav>
           <div><p>&copy; <span id="y">2026</span> Bluestem Software LLC. All rights reserved.</p><p>Trouble using this site? <a href="mailto:rhett@bluestemsoftware.com?subject=Website%20accessibility">Email us</a> and we will fix it.</p></div>
         </div>
       </footer>
